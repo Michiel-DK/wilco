@@ -69,6 +69,19 @@ my-triage: 2 error(s), 1 warning(s)                                           (e
 On the 8 committed exams it prints one warning. transcript-en's `expected.why` sits on 9 cases and is read by no
 check. It is a reviewer's note and inert by design, but this is exactly the shape a typo'd key takes.
 
+### Four checks on a new exam's cases (not in `wilco validate`)
+
+Hugging Face's [harness adapters post](https://huggingface.co/blog/harness-adapters-at-scale) names four task checks. We did not build them into `wilco validate` (operator decision, 24 Nov 2026); run them by hand on a new exam:
+
+- `oracle_max`: the reference answer gets full credit.
+- `floor_gap`: an empty answer (`""`, and the JSON shape with every string empty) fails the case.
+- `canary_floor`: a known-wrong answer scores no more than the empty one (the source's rule).
+- `episode_determinism`: three gradings, each in a fresh process with a different `PYTHONHASHSEED`, give the same verdict.
+
+Known-wrong answer: labels, swap in another label; fields, break one field (flip, +1, or another case's value); properties, the shortest content-free answer the format check accepts; crm-followup, each required tool called with `{}`, then `OK.`. Labels and fields exams decide `floor_gap` and `canary_floor` by construction (exact match).
+
+Baseline, the 23 Nov screen over 380 cases: `oracle_max` 4 / 281, `floor_gap` 0 / 380, `canary_floor` 0 / 366, `episode_determinism` 0 / 380. The four `oracle_max` cells are transcript-en quiet cases where calif-empty-answer added `must_mention` on purpose, so an abstention fails; not a grader bug. Source: `docs/probes/verifier-screen-2026-11-23/`.
+
 ## 2. The four modes, one real case each
 
 `mode` is a top-level key in `cases.json`. Its absence means `labels`. Any mode may also ship a `properties.py`,
