@@ -1,0 +1,122 @@
+{
+ "date": "2026-11-20",
+ "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+ "harness_sha": [
+  "5ba08ce0a114937ecd9ccea41758e0adbf4645bc"
+ ],
+ "hub_id": "mistralai/Ministral-3-8B-Instruct-2512",
+ "licence_first_line": "Apache License",
+ "machine": "MacBookPro18,1, 16 GB, macOS 14.3.1",
+ "parameter_size": "8.9B",
+ "per_exam": {
+  "call-fields": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "ministral-3-8b-ctx16k",
+   "window_seen_in_ollama_ps": [
+    16384
+   ]
+  },
+  "crm-followup": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "ministral-3-8b-ctx16k",
+   "window_seen_in_ollama_ps": [
+    16384
+   ]
+  },
+  "email-triage": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "ministral-3:8b",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "expense-categorization": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "ministral-3:8b",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "recap": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "ministral-3:8b",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "recap-en": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "ministral-3:8b",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "reply-draft": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "ministral-3:8b",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "task-intake": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "ministral-3:8b",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "transcript-en": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "ministral-3-8b-ctx16k",
+   "window_seen_in_ollama_ps": [
+    16384
+   ]
+  }
+ },
+ "quantisation": "Q4_K_M",
+ "schema": "model-table/row/v1",
+ "server": "ollama",
+ "server_version": [
+  "0.40.16"
+ ],
+ "tag": "ministral-3:8b",
+ "vendor": "Mistral AI",
+ "window_variant_digest": "1c12590b6bc30f18c2d688642d12871b9aef73ef9b9cbc7e6b9a15b1df12b918",
+ "window_variant_tag": "ministral-3-8b-ctx16k:latest"
+}

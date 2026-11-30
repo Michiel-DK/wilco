@@ -1,7 +1,7 @@
 name: email-triage-pt
 description: Triage incoming email into reply_now / reply_later / ignore — the email-triage exam, translated to European Portuguese (pt-PT); same ids, splits and keys. CONTAMINATION — the inputs were translated by Claude, so no Claude row is ever scored on this variant.
 provider: ollama
-model: gemma4:e2b-it-qat  # COPIED from agents/email-triage/agent.yaml, not chosen: a champion for the variant is the operator's decision after a snapshot
+model: ministral-3:3b  # signed by the operator 27 Nov 2026, decision `pt-champion-3b` B; evidence docs/probes/email-triage-pt-ministral-3b-2026-11-27/ (held-out is 20 cases; the source email-triage champion is unchanged)
 tier: local
 temperature: 0.0
 max_tokens: 2048

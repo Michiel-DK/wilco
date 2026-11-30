@@ -524,3 +524,9 @@ FROM `-it-qat`; a plain-e2b arm is queued. `docs/probes/e31-quantisation-2026-09
 
 task-intake, 3 loads each, 0 unstable: q8 0 up / 2 down (train), heldout 17/20 both. At a 16k window the same q8
 tag ran ~14× slower with 7 ReadTimeouts (10 Sep) — the wall is q8 weights + the 16k KV cache on 16 GB, not q8 alone.
+
+## ministral-3:3b — email-triage-pt champion (signed by the operator 27 Nov 2026, decision `pt-champion-3b` B)
+
+| observation | evidence |
+|---|---|
+| **2026-11-29 — email-triage-pt champion change: `gemma4:e2b-it-qat` (copied) → `ministral-3:3b` (signed).** Re-snapshot on Ollama **0.40.18**, 3 loads, 4k window (the tag has no `num_ctx`): train 8/8 · held-out 19/20 · unstable 0/28, 0 per-case flips against the 27 Nov sit on 0.40.16. Its one failure is `recruiter-fake-urgency` (`reply_now` on every load), the case it also fails on the source exam. Against the old champion it moves 4 cases fail→pass and none pass→fail. **Caveat, recorded with the signature:** held-out is **20 cases**. The Wilson intervals overlap (3B 0.76–0.99, old champion 0.58–0.92), so +3 meets the operator's rule (ahead by 2 or more with 0 unstable) but is not a significance claim. It is **one exam**: on the source tasks the 3B was 3 or more below the champion on 6 of 9 exams, with deaths on more than a tenth of the reply-draft cases (`docs/probes/mt-ministral-2026-11-20/RESULTS.md` line 76). The old champion's 16/20 is from 0.40.16, so the comparison crosses a runtime version. The source `email-triage` champion is **not** changed. | `docs/probes/email-triage-pt-ministral-3b-2026-11-27/RESULTS.md` · `evals/email-triage-pt/snapshot.json` |

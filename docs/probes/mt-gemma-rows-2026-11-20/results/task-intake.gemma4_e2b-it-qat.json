@@ -1,0 +1,397 @@
+{
+  "provider": "ollama",
+  "model": "gemma4:e2b-it-qat",
+  "train_score": 0.8929,
+  "heldout_score": 0.9545,
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "judge": null,
+  "date": "2026-11-20T07:54:34",
+  "harness_sha": "5ba08ce0a114937ecd9ccea41758e0adbf4645bc",
+  "cases": [
+    {
+      "id": "crm-devos-stage",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "crm-janssens-contact-lastspeak",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "crm-peeters-open-deal-slack",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "crm-vitrine-wants-active",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "crm-mertens-notes",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "triage-bare-client-email",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "triage-urgent-or-not-newsletter",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "triage-bare-recruiter",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "triage-bare-disk-alert",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "triage-sort-accountant",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "reply-draft-sofie",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "reply-answer-anna",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "reply-nl-antwoord",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "reply-decline-speaker",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "reply-fr-reponds",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "reply-instruction-wins-newsletter",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "expense-book-anthropic",
+      "split": "train",
+      "passed": false,
+      "stable": true,
+      "failures": [
+        {
+          "bucket": "quality",
+          "check": "labels"
+        }
+      ]
+    },
+    {
+      "id": "expense-which-category-ovh",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "expense-nmbs-ticket",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "expense-lunch-colruyt",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "expense-subscription-proximus",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "recap-summarise-day",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "recap-what-got-done",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "recap-daily-please",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "recap-highlights",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "recap-end-of-day",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "transcript-clean-up",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "transcript-devos-readable",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "transcript-tidy-support",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "transcript-bare",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "transcript-proper-english",
+      "split": "train",
+      "passed": false,
+      "stable": true,
+      "failures": [
+        {
+          "bucket": "quality",
+          "check": "labels"
+        }
+      ]
+    },
+    {
+      "id": "none-book-train",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "none-weather",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "none-generate-invoice-client-bait",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "none-translate-contract-bait",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "none-chitchat",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "none-reminder",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "none-pause-email-bait",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "heavy-two-payloads-reply-wins",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "heavy-question-inside-email-crm",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "heavy-nl-crm-question",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "heavy-fr-expense-line",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "heavy-transcript-named-summarise-not-translate",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "heavy-email-with-log-shape-triage",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "heavy-none-edit-document-client-bait",
+      "split": "train",
+      "passed": false,
+      "stable": true,
+      "failures": [
+        {
+          "bucket": "format",
+          "check": "check_none_hands_over_nothing"
+        }
+      ]
+    },
+    {
+      "id": "heavy-none-crm-write-bait",
+      "split": "heldout",
+      "passed": false,
+      "stable": true,
+      "failures": [
+        {
+          "bucket": "quality",
+          "check": "labels"
+        }
+      ]
+    },
+    {
+      "id": "callfields-pull-fields-train",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "callfields-update-deal-train",
+      "split": "train",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "callfields-extract-heldout",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    },
+    {
+      "id": "callfields-which-fields-heldout",
+      "split": "heldout",
+      "passed": true,
+      "stable": true
+    }
+  ],
+  "loads": 3,
+  "runtime": {
+    "name": "ollama",
+    "version": "0.40.16",
+    "kv_cache_type": "unset",
+    "flash_attention": "unset"
+  },
+  "grader_files": {
+    "evals/task-intake/cases.json": "fe41db7cf0873f9f4730e7778d102cd6f072997836593900eaf7299c29036372",
+    "evals/task-intake/properties.py": "df28d2c9b954e089b8ac8036f621a085786bf8ee5dc8e100dd82d8618d1dd323",
+    "evals/task-intake/tools_mock.py": "absent",
+    "evals/task-intake/rubric.md": "absent",
+    "agents/task-intake/agent.yaml": "fb8cd1a869a82ee11fb498ed269542eecb5381538bb9b8629a5b31bb54fd1f5a",
+    "agents/task-intake/decision.yaml": "21332bc95a4e47d237af295d2dba4a670eb877d40b5f23007401355370841d7e",
+    "sandbox/runner.py": "09f4617eecb98358b3c826beb6bad30995eabbcece4a40936769141ea7fcbd16",
+    "sandbox/numnorm.py": "0f96d9eaae3e26e6e930860e84f68ae95d74db2e4785edef268b42806b393f07",
+    "sandbox/router.py": "097b3acc49e006311fa7d0ca6a993fbe586482f38b535c38a7a8357f1a630637",
+    "sandbox/retry.py": "a1787a7fed135b5d5d7b95fb7917e598280dd837a12d39fcf9d80cbea1c26dcb",
+    "sandbox/judges.py": "b08c87751bea9ee0d2fd14d90cd1411bdc65f58023e3eb2f5fa6d5ba074c4ccb",
+    "sandbox/library.py": "13ce1d83b7ae39371db854c887cd4435bb92805d6c82c3c8bd18e2c6499042f3",
+    "agents/task-intake/prompt.md": "26084418ce4471019a2462419e5b4f54ff65f5dce04094aa73c76a2a70f191b0"
+  },
+  "load_resources": [
+    {
+      "wall_s": 305.0,
+      "rss_tree_peak_kb": 3203360,
+      "samples": 299,
+      "failed_samples": 0,
+      "interval_s": 1.0,
+      "basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; \u26a0\ufe0f on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) \u2014 `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+      "api_ps": {
+        "size": 247872879,
+        "size_vram": 247872879
+      }
+    },
+    {
+      "wall_s": 301.8,
+      "rss_tree_peak_kb": 2029888,
+      "samples": 296,
+      "failed_samples": 0,
+      "interval_s": 1.0,
+      "basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; \u26a0\ufe0f on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) \u2014 `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+      "api_ps": {
+        "size": 247872879,
+        "size_vram": 247872879
+      }
+    },
+    {
+      "wall_s": 301.5,
+      "rss_tree_peak_kb": 2006272,
+      "samples": 295,
+      "failed_samples": 0,
+      "interval_s": 1.0,
+      "basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; \u26a0\ufe0f on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) \u2014 `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+      "api_ps": {
+        "size": 247872879,
+        "size_vram": 247872879
+      }
+    }
+  ]
+}

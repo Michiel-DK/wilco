@@ -14,12 +14,16 @@ end via loop_gate --final, never to select). What this script guarantees, each p
     loop-stamped records; the final step sits the FULL exam twice (original prompt, final prompt) and asks
     loop_gate --final once — `refuse-run` discards everything;
   * a real provider is GPU (or spend): refused without --confirm-gpu; the stub provider runs without it;
-  * budget: --iterations, and a stop after 2 refusals in a row; every attempt logged to <run-dir>/loop_log.jsonl.
-The PROPOSER is not chosen here (decision D17): it is a `module:function` taking (agent_name, prompt, failures)
-and returning {"prompt": new_prompt, "targets": [train ids], "why": str}. `stub:append_line` exists for dry runs.
+  * budget: --iterations, and a stop after 2 refusals in a row; every attempt logged to <run-dir>/loop_log.jsonl;
+  * within ONE run the proposer is told what was already tried: `attempts` (one entry per sat candidate, built from
+    the TRAIN gate only) is passed as a deep copy, and a prediction file (step, problem, targets, why, changed_lines)
+    is written to the run dir before each sit and never rewritten. Nothing is read from an earlier run.
+The PROPOSER is not chosen here (decision D17): it is a `module:function` taking (agent_name, prompt, failures,
+attempts) and returning {"prompt": new_prompt, "targets": [train ids], "why": str, optional "problem": str}. A
+proposer whose signature cannot bind 4 arguments is called with the original 3. `stub:append_line` exists for dry runs.
 """
 from __future__ import annotations
-import argparse, contextlib, importlib, io, json, sys, time
+import argparse, contextlib, copy, difflib, importlib, inspect, io, json, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,10 +74,20 @@ def default_sit(agent: dict, exam: dict, provider: str, model: str, loads: int, 
     return snap
 
 
+def _stub_append_line(agent_name, prompt, failures, attempts=None):
+    seen = [a["step"] for a in (attempts or [])]
+    return {"prompt": prompt + "\n- Read the question twice before answering.",
+            "targets": [f["id"] for f in failures][:2], "why": f"stub dry run; saw attempts {seen}"}
+
+
+def _changed_lines(old: str, new: str) -> list[str]:
+    """The whole added/removed line list of an edit, never truncated."""
+    return [l for l in difflib.ndiff(old.splitlines(), new.splitlines()) if l[:2] in ("- ", "+ ")]
+
+
 def load_proposer(spec: str):
     if spec == "stub:append_line":
-        return lambda agent_name, prompt, failures: {"prompt": prompt + "\n- Read the question twice before answering.",
-                                                     "targets": [f["id"] for f in failures][:2], "why": "stub dry run"}
+        return _stub_append_line
     mod, _, fn = spec.partition(":")
     if not mod or not fn:
         raise SystemExit(f"error: --proposer must be module:function, got {spec!r}")
@@ -100,6 +114,12 @@ def run_loop(agent_name: str, *, proposer, provider: str, model: str, iterations
     best_prompt = original_prompt
     best = sit(agent, train_exam, provider, model, loads, run_dir, "train-baseline")
     best_result = best.pop("_result")
+    try:  # decide the call shape once, from the signature only; never wrap the proposer call itself
+        inspect.signature(proposer).bind(agent_name, best_prompt, [], [])
+        takes_attempts = True
+    except (TypeError, ValueError):
+        takes_attempts = False
+    attempts: list[dict] = []
     write_log({"step": "baseline", "train_score": best.get("train_score")})
     refusals = kept = 0
     for i in range(1, iterations + 1):
@@ -107,7 +127,16 @@ def run_loop(agent_name: str, *, proposer, provider: str, model: str, iterations
         if not failures:
             write_log({"step": i, "stop": "no train failures left"})
             break
-        prop = proposer(agent_name, best_prompt, failures)
+        if takes_attempts:
+            prop = proposer(agent_name, best_prompt, failures, copy.deepcopy(attempts))
+        else:
+            prop = proposer(agent_name, best_prompt, failures)
+        problem = prop.get("problem") if isinstance(prop.get("problem"), str) else None
+        targets = prop.get("targets")
+        changed = _changed_lines(best_prompt, prop["prompt"])
+        # the prediction, on disk before the sit: no verdict, no ups/downs, no fixed/missed
+        (run_dir / f"prediction-{i}.json").write_text(json.dumps(
+            {"step": i, "problem": problem, "targets": targets, "why": prop.get("why"), "changed_lines": changed}, indent=2))
         cand_agent = {**agent, "system_prompt": prop["prompt"]}
         (run_dir / f"prompt-{i}.md").write_text(prop["prompt"])
         cand = sit(cand_agent, train_exam, provider, model, loads, run_dir, f"train-cand-{i}")
@@ -116,7 +145,14 @@ def run_loop(agent_name: str, *, proposer, provider: str, model: str, iterations
             verdict = loop_gate.gate(best, cand)
         except loop_gate.InputRefused as e:
             verdict = {"verdict": "input-refused", "reason": str(e)}
-        write_log({"step": i, "targets": prop.get("targets"), "why": prop.get("why"), **verdict})
+        ups, downs = verdict.get("ups", []), verdict.get("downs", [])
+        tl = targets if isinstance(targets, list) else []
+        fixed, missed = [t for t in tl if t in ups], [t for t in tl if t not in ups]
+        attempts.append({"step": i, "problem": problem, "targets": targets, "why": prop.get("why"),
+                         "verdict": verdict["verdict"], "ups": ups, "downs": downs, "fixed": fixed, "missed": missed,
+                         "changed_lines": changed})
+        write_log({"step": i, "targets": targets, "why": prop.get("why"), "problem": problem, "fixed": fixed,
+                   "missed": missed, **verdict})
         if verdict["verdict"] == "keep":
             best, best_result, best_prompt = cand, cand_result, prop["prompt"]
             kept += 1

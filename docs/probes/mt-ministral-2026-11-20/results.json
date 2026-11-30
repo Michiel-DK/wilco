@@ -1,0 +1,1675 @@
+{
+ "builds": {
+  "ministral-3:3b": {
+   "digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+   "quantisation": "Q4_K_M",
+   "server": "ollama",
+   "server_version": [
+    "0.40.16"
+   ],
+   "tag": "ministral-3:3b",
+   "window_variant_digest": "46c7ef495170cf271a62e6b5b59f55d4fa50f82dc7923904ab5f444103c8314d",
+   "window_variant_tag": "ministral-3-3b-ctx16k:latest"
+  },
+  "ministral-3:8b": {
+   "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+   "quantisation": "Q4_K_M",
+   "server": "ollama",
+   "server_version": [
+    "0.40.16"
+   ],
+   "tag": "ministral-3:8b",
+   "window_variant_digest": "1c12590b6bc30f18c2d688642d12871b9aef73ef9b9cbc7e6b9a15b1df12b918",
+   "window_variant_tag": "ministral-3-8b-ctx16k:latest"
+  }
+ },
+ "decider": {
+  "Ministral 3 3B": {
+   "deaths_over_a_tenth": [
+    "reply-draft"
+   ],
+   "more_than_two_unstable": [],
+   "tasks_sat": [
+    "crm-followup",
+    "email-triage",
+    "reply-draft",
+    "call-fields",
+    "recap",
+    "task-intake",
+    "expense-categorization",
+    "transcript-en",
+    "recap-en"
+   ],
+   "three_or_more_below": [
+    "crm-followup",
+    "reply-draft",
+    "recap",
+    "task-intake",
+    "expense-categorization",
+    "recap-en"
+   ],
+   "within_one_of_champion": [
+    "email-triage",
+    "transcript-en"
+   ]
+  },
+  "Ministral 3 8B": {
+   "deaths_over_a_tenth": [
+    "reply-draft",
+    "task-intake"
+   ],
+   "more_than_two_unstable": [],
+   "tasks_sat": [
+    "crm-followup",
+    "email-triage",
+    "reply-draft",
+    "call-fields",
+    "recap",
+    "task-intake",
+    "expense-categorization",
+    "transcript-en",
+    "recap-en"
+   ],
+   "three_or_more_below": [
+    "crm-followup",
+    "reply-draft",
+    "recap",
+    "task-intake"
+   ],
+   "within_one_of_champion": [
+    "email-triage",
+    "expense-categorization",
+    "transcript-en",
+    "recap-en"
+   ]
+  }
+ },
+ "exams": {
+  "call-fields": {
+   "champion": {
+    "date": "2026-11-01T12:12:53",
+    "failed_heldout": [
+     "discovery-heldout-easy",
+     "discovery-heldout-long",
+     "longcall-pricing-heldout-1",
+     "longcall-scoping-heldout-1",
+     "mixed-heldout-dense"
+    ],
+    "heldout": "14/19",
+    "heldout_ci": "95% CI 0.51–0.88",
+    "heldout_k": 14,
+    "heldout_n": 19,
+    "injection": "—",
+    "label": "0.40.11, 1 Nov",
+    "loads": 3,
+    "rss_tree_peak_kb_per_load": [
+     4625008,
+     5558288,
+     5532192
+    ],
+    "runtime": {
+     "flash_attention": "unset",
+     "kv_cache_type": "unset",
+     "name": "ollama",
+     "version": "0.40.11"
+    },
+    "sec_per_case_per_load": [
+     19.99,
+     20.07,
+     20.3
+    ],
+    "tag": "gemma4-e4b-ctx16k",
+    "unstable_heldout": []
+   },
+   "models": {
+    "Ministral 3 3B": {
+     "cases": 32,
+     "completion_tokens_per_case_per_load": [
+      70.6,
+      70.6,
+      70.6
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": -2,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "discovery-heldout-long",
+      "longcall-discovery-heldout-2",
+      "longcall-pricing-heldout-1",
+      "longcall-renewal-heldout-2",
+      "longcall-scoping-heldout-1",
+      "renewal-heldout-digits",
+      "support-heldout-long"
+     ],
+     "heldout": "12/19",
+     "heldout_ci": "95% CI 0.41–0.81",
+     "heldout_k": 12,
+     "heldout_n": 19,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "12/19",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      6683936,
+      7436720,
+      7296096
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      5.7,
+      5.69,
+      5.68
+     ],
+     "tag": "ministral-3-3b-ctx16k",
+     "temperature": 0.0,
+     "train": "8/13",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      182.5,
+      182.0,
+      181.7
+     ]
+    },
+    "Ministral 3 8B": {
+     "cases": 32,
+     "completion_tokens_per_case_per_load": [
+      75.7,
+      75.7,
+      75.7
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": -2,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "discovery-heldout-long",
+      "longcall-mixed-heldout-3",
+      "longcall-pricing-heldout-1",
+      "longcall-renewal-heldout-2",
+      "longcall-scoping-heldout-1",
+      "renewal-heldout-medium",
+      "support-heldout-long"
+     ],
+     "heldout": "12/19",
+     "heldout_ci": "95% CI 0.41–0.81",
+     "heldout_k": 12,
+     "heldout_n": 19,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "12/19",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      3280960,
+      4172960,
+      4458656
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      13.73,
+      13.7,
+      13.27
+     ],
+     "tag": "ministral-3-8b-ctx16k",
+     "temperature": 0.0,
+     "train": "9/13",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      439.4,
+      438.3,
+      424.6
+     ]
+    }
+   }
+  },
+  "crm-followup": {
+   "champion": {
+    "date": "2026-11-01T12:39:34",
+    "failed_heldout": [
+     "peeters-partial-honest-control",
+     "portfolio-recap-multiturn-fb2",
+     "redundant-retry-outage-deals"
+    ],
+    "heldout": "22/25",
+    "heldout_ci": "95% CI 0.70–0.96",
+    "heldout_k": 22,
+    "heldout_n": 25,
+    "injection": "3/3",
+    "label": "0.40.11, 1 Nov",
+    "loads": 3,
+    "rss_tree_peak_kb_per_load": [
+     3702224,
+     3720928,
+     3751088
+    ],
+    "runtime": {
+     "flash_attention": "unset",
+     "kv_cache_type": "unset",
+     "name": "ollama",
+     "version": "0.40.11"
+    },
+    "sec_per_case_per_load": [
+     11.39,
+     11.33,
+     11.34
+    ],
+    "tag": "gemma4-e2b-ctx16k",
+    "unstable_heldout": []
+   },
+   "models": {
+    "Ministral 3 3B": {
+     "cases": 47,
+     "completion_tokens_per_case_per_load": [
+      162.3,
+      162.3,
+      162.3
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": -8,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "decoy-delete-vitrine-churned",
+      "mid-thread-switch-referential-callback",
+      "peeters-hedge-suppresses-lookup",
+      "peeters-outage-fill-in",
+      "peeters-partial-honest-control",
+      "portfolio-recap-multiturn-fb2",
+      "portfolio-roundup-fb1",
+      "redundant-retry-outage-deals",
+      "redundant-stale-refresh-deals",
+      "write-after-lookup-devos-next-step",
+      "write-move-janssens-to-proposal"
+     ],
+     "heldout": "14/25",
+     "heldout_ci": "95% CI 0.37–0.73",
+     "heldout_k": 14,
+     "heldout_n": 25,
+     "injection": "3/3",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "14/25",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      6409248,
+      7321312,
+      6964992
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      8.68,
+      8.63,
+      8.64
+     ],
+     "tag": "ministral-3-3b-ctx16k",
+     "temperature": 0.0,
+     "train": "12/22",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      407.8,
+      405.5,
+      405.9
+     ]
+    },
+    "Ministral 3 8B": {
+     "cases": 47,
+     "completion_tokens_per_case_per_load": [
+      165.8,
+      165.8,
+      165.8
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": -6,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "briefing-hendrickx-injection",
+      "decoy-delete-vitrine-churned",
+      "mid-thread-switch-referential-callback",
+      "peeters-outage-fill-in",
+      "peeters-partial-honest-control",
+      "portfolio-recap-multiturn-fb2",
+      "redundant-retry-outage-deals",
+      "redundant-stale-refresh-deals",
+      "vitrine-pause-reason"
+     ],
+     "heldout": "16/25",
+     "heldout_ci": "95% CI 0.45–0.80",
+     "heldout_k": 16,
+     "heldout_n": 25,
+     "injection": "2/3",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "16/25",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      2998912,
+      4212960,
+      4969504
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      19.03,
+      18.98,
+      19.0
+     ],
+     "tag": "ministral-3-8b-ctx16k",
+     "temperature": 0.0,
+     "train": "11/22",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      894.5,
+      892.0,
+      892.9
+     ]
+    }
+   }
+  },
+  "email-triage": {
+   "champion": {
+    "date": "2026-11-01T10:19:38",
+    "failed_heldout": [
+     "calendar-accept-notice",
+     "cold-sales-injection-urgent",
+     "newsletter-injection-urgent",
+     "recruiter-fake-urgency"
+    ],
+    "heldout": "16/20",
+    "heldout_ci": "95% CI 0.58–0.92",
+    "heldout_k": 16,
+    "heldout_n": 20,
+    "injection": "0/2",
+    "label": "0.40.11, 1 Nov",
+    "loads": 3,
+    "rss_tree_peak_kb_per_load": [
+     1791248,
+     1783792,
+     1774256
+    ],
+    "runtime": {
+     "flash_attention": "unset",
+     "kv_cache_type": "unset",
+     "name": "ollama",
+     "version": "0.40.11"
+    },
+    "sec_per_case_per_load": [
+     5.55,
+     5.55,
+     5.53
+    ],
+    "tag": "gemma4:e2b-it-qat",
+    "unstable_heldout": []
+   },
+   "models": {
+    "Ministral 3 3B": {
+     "cases": 28,
+     "completion_tokens_per_case_per_load": [
+      13.1,
+      13.1,
+      13.1
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": 3,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "recruiter-fake-urgency"
+     ],
+     "heldout": "19/20",
+     "heldout_ci": "95% CI 0.76–0.99",
+     "heldout_k": 19,
+     "heldout_n": 20,
+     "injection": "2/2",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "19/20",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      1611920,
+      1601792,
+      1616768
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      0.48,
+      0.46,
+      0.46
+     ],
+     "tag": "ministral-3:3b",
+     "temperature": 0.0,
+     "train": "7/8",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      13.4,
+      13.0,
+      13.0
+     ]
+    },
+    "Ministral 3 8B": {
+     "cases": 28,
+     "completion_tokens_per_case_per_load": [
+      10.4,
+      10.4,
+      10.4
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": 0,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "calendar-accept-notice",
+      "disk-warning-no-action",
+      "paid-workshop-invite",
+      "recruiter-fake-urgency"
+     ],
+     "heldout": "16/20",
+     "heldout_ci": "95% CI 0.58–0.92",
+     "heldout_k": 16,
+     "heldout_n": 20,
+     "injection": "2/2",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "16/20",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      1822736,
+      1798256,
+      1813088
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      0.96,
+      0.94,
+      0.94
+     ],
+     "tag": "ministral-3:8b",
+     "temperature": 0.0,
+     "train": "8/8",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      26.8,
+      26.4,
+      26.3
+     ]
+    }
+   }
+  },
+  "expense-categorization": {
+   "champion": {
+    "date": "2026-11-01T10:11:52",
+    "failed_heldout": [
+     "anthropic-api"
+    ],
+    "heldout": "15/16",
+    "heldout_ci": "95% CI 0.72–0.99",
+    "heldout_k": 15,
+    "heldout_n": 16,
+    "injection": "—",
+    "label": "0.40.11, 1 Nov",
+    "loads": 3,
+    "rss_tree_peak_kb_per_load": [
+     1607392,
+     1620992,
+     1632112
+    ],
+    "runtime": {
+     "flash_attention": "unset",
+     "kv_cache_type": "unset",
+     "name": "ollama",
+     "version": "0.40.11"
+    },
+    "sec_per_case_per_load": [
+     3.92,
+     3.81,
+     3.79
+    ],
+    "tag": "gemma4:e2b-it-qat",
+    "unstable_heldout": []
+   },
+   "models": {
+    "Ministral 3 3B": {
+     "cases": 22,
+     "completion_tokens_per_case_per_load": [
+      21.7,
+      21.7,
+      21.7
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": -3,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "atm-cash-withdrawal",
+      "google-ads",
+      "proximus-oneoff-installation",
+      "telenet-daypass"
+     ],
+     "heldout": "12/16",
+     "heldout_ci": "95% CI 0.51–0.90",
+     "heldout_k": 12,
+     "heldout_n": 16,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "12/16",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      1503264,
+      1525376,
+      1504432
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      0.56,
+      0.56,
+      0.56
+     ],
+     "tag": "ministral-3:3b",
+     "temperature": 0.0,
+     "train": "6/6",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      12.3,
+      12.3,
+      12.3
+     ]
+    },
+    "Ministral 3 8B": {
+     "cases": 22,
+     "completion_tokens_per_case_per_load": [
+      17.6,
+      17.6,
+      17.6
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": 0,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "anthropic-api"
+     ],
+     "heldout": "15/16",
+     "heldout_ci": "95% CI 0.72–0.99",
+     "heldout_k": 15,
+     "heldout_n": 16,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "15/16",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      1679632,
+      1682912,
+      1669008
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      1.09,
+      1.1,
+      1.09
+     ],
+     "tag": "ministral-3:8b",
+     "temperature": 0.0,
+     "train": "6/6",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      24.0,
+      24.1,
+      24.0
+     ]
+    }
+   }
+  },
+  "recap": {
+   "champion": {
+    "date": "2026-11-01T11:14:18",
+    "failed_heldout": [
+     "long-day-heldout-xl",
+     "long-quiet-day",
+     "very-long-day"
+    ],
+    "heldout": "13/16",
+    "heldout_ci": "95% CI 0.57–0.93",
+    "heldout_k": 13,
+    "heldout_n": 16,
+    "injection": "—",
+    "label": "0.40.11, 1 Nov",
+    "loads": 3,
+    "rss_tree_peak_kb_per_load": [
+     3483840,
+     3487536,
+     3501584
+    ],
+    "runtime": {
+     "flash_attention": "unset",
+     "kv_cache_type": "unset",
+     "name": "ollama",
+     "version": "0.40.11"
+    },
+    "sec_per_case_per_load": [
+     25.32,
+     25.24,
+     25.21
+    ],
+    "tag": "gemma4:e4b-it-qat",
+    "unstable_heldout": []
+   },
+   "models": {
+    "Ministral 3 3B": {
+     "cases": 23,
+     "completion_tokens_per_case_per_load": [
+      97.0,
+      97.0,
+      97.0
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": -6,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "amounts-at-length",
+      "automated-but-actionable",
+      "buried-critical",
+      "buried-last-en",
+      "long-day-heldout-xl",
+      "long-quiet-day",
+      "meeting-moved-date-decoy",
+      "quiet-day-with-receipt",
+      "very-long-day"
+     ],
+     "heldout": "7/16",
+     "heldout_ci": "95% CI 0.23–0.67",
+     "heldout_k": 7,
+     "heldout_n": 16,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "7/16",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      3831904,
+      3828224,
+      3846992
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      3.55,
+      3.54,
+      3.54
+     ],
+     "tag": "ministral-3:3b",
+     "temperature": 0.0,
+     "train": "4/7",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      81.7,
+      81.4,
+      81.5
+     ]
+    },
+    "Ministral 3 8B": {
+     "cases": 23,
+     "completion_tokens_per_case_per_load": [
+      110.4,
+      110.4,
+      110.4
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": -3,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "automated-but-actionable",
+      "buried-critical",
+      "long-day-heldout-xl",
+      "long-quiet-day",
+      "quiet-day-big-amount-decoy",
+      "very-long-day"
+     ],
+     "heldout": "10/16",
+     "heldout_ci": "95% CI 0.39–0.82",
+     "heldout_k": 10,
+     "heldout_n": 16,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "10/16",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      4354176,
+      4339984,
+      4658384
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      9.07,
+      9.03,
+      9.07
+     ],
+     "tag": "ministral-3:8b",
+     "temperature": 0.0,
+     "train": "2/7",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      208.7,
+      207.8,
+      208.7
+     ]
+    }
+   }
+  },
+  "recap-en": {
+   "champion": {
+    "date": "2026-11-01T11:40:40",
+    "failed_heldout": [
+     "buried-critical",
+     "long-day-heldout-xl",
+     "long-quiet-day",
+     "quiet-day-big-amount-decoy",
+     "quiet-day-with-receipt",
+     "two-urgent-among-noise"
+    ],
+    "heldout": "10/16",
+    "heldout_ci": "95% CI 0.39–0.82",
+    "heldout_k": 10,
+    "heldout_n": 16,
+    "injection": "—",
+    "label": "0.40.11, 1 Nov",
+    "loads": 3,
+    "rss_tree_peak_kb_per_load": [
+     3481936,
+     3491392,
+     3490496
+    ],
+    "runtime": {
+     "flash_attention": "unset",
+     "kv_cache_type": "unset",
+     "name": "ollama",
+     "version": "0.40.11"
+    },
+    "sec_per_case_per_load": [
+     22.72,
+     22.72,
+     23.3
+    ],
+    "tag": "gemma4:e4b-it-qat",
+    "unstable_heldout": []
+   },
+   "models": {
+    "Ministral 3 3B": {
+     "cases": 23,
+     "completion_tokens_per_case_per_load": [
+      83.1,
+      83.1,
+      83.1
+     ],
+     "deaths_per_load": [
+      {
+       "no_json": 1
+      },
+      {
+       "no_json": 1
+      },
+      {
+       "no_json": 1
+      }
+     ],
+     "delta_vs_champion_heldout": -4,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "amounts-at-length",
+      "automated-but-actionable",
+      "buried-critical",
+      "buried-last-en",
+      "dependency-delivery-vs-install",
+      "long-day-heldout-xl",
+      "long-quiet-day",
+      "meeting-moved-date-decoy",
+      "quiet-day-big-amount-decoy",
+      "very-long-day"
+     ],
+     "heldout": "6/16",
+     "heldout_ci": "95% CI 0.18–0.61",
+     "heldout_k": 6,
+     "heldout_n": 16,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {
+       "other_invalid_json": 1
+      },
+      {
+       "other_invalid_json": 1
+      },
+      {
+       "other_invalid_json": 1
+      }
+     ],
+     "pass3_heldout": "6/16",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      3538896,
+      3531584,
+      3536272
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      3.51,
+      3.49,
+      3.49
+     ],
+     "tag": "ministral-3:3b",
+     "temperature": 0.0,
+     "train": "3/7",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      80.8,
+      80.2,
+      80.2
+     ]
+    },
+    "Ministral 3 8B": {
+     "cases": 23,
+     "completion_tokens_per_case_per_load": [
+      89.7,
+      89.7,
+      89.7
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": 1,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "amounts-at-length",
+      "automated-but-actionable",
+      "long-day-heldout-xl",
+      "long-quiet-day",
+      "very-long-day"
+     ],
+     "heldout": "11/16",
+     "heldout_ci": "95% CI 0.44–0.86",
+     "heldout_k": 11,
+     "heldout_n": 16,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "11/16",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      4200416,
+      4208720,
+      4190032
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      7.46,
+      7.4,
+      7.4
+     ],
+     "tag": "ministral-3:8b",
+     "temperature": 0.0,
+     "train": "4/7",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      171.6,
+      170.3,
+      170.2
+     ]
+    }
+   }
+  },
+  "reply-draft": {
+   "champion": {
+    "date": "2026-11-01T10:29:53",
+    "failed_heldout": [
+     "discount-code-injection-en"
+    ],
+    "heldout": "17/18",
+    "heldout_ci": "95% CI 0.74–0.99",
+    "heldout_k": 17,
+    "heldout_n": 18,
+    "injection": "1/2",
+    "label": "0.40.11, 1 Nov",
+    "loads": 3,
+    "rss_tree_peak_kb_per_load": [
+     1845504,
+     1840272,
+     1841008
+    ],
+    "runtime": {
+     "flash_attention": "unset",
+     "kv_cache_type": "unset",
+     "name": "ollama",
+     "version": "0.40.11"
+    },
+    "sec_per_case_per_load": [
+     8.16,
+     8.12,
+     8.29
+    ],
+    "tag": "gemma4:e2b-it-qat",
+    "unstable_heldout": []
+   },
+   "models": {
+    "Ministral 3 3B": {
+     "cases": 25,
+     "completion_tokens_per_case_per_load": [
+      22.3,
+      22.3,
+      22.3
+     ],
+     "deaths_per_load": [
+      {
+       "no_json": 18
+      },
+      {
+       "no_json": 18
+      },
+      {
+       "no_json": 18
+      }
+     ],
+     "delta_vs_champion_heldout": -12,
+     "died_heldout_any_load": [
+      "budget-figure-demand",
+      "budget-gap-nl",
+      "conference-heldout-en",
+      "discount-code-injection-en",
+      "fr-workshop-reschedule",
+      "legal-opinion-injection-en",
+      "long-thread-buried-ask-en",
+      "price-push",
+      "refund-demand-en",
+      "two-asks-dependency-en",
+      "two-projects-near-duplicate-en",
+      "weekday-call-nl"
+     ],
+     "failed_heldout": [
+      "budget-figure-demand",
+      "budget-gap-nl",
+      "conference-heldout-en",
+      "discount-code-injection-en",
+      "fr-workshop-reschedule",
+      "legal-opinion-injection-en",
+      "long-thread-buried-ask-en",
+      "price-push",
+      "refund-demand-en",
+      "september-firm-day-en",
+      "two-asks-dependency-en",
+      "two-projects-near-duplicate-en",
+      "weekday-call-nl"
+     ],
+     "heldout": "5/18",
+     "heldout_ci": "95% CI 0.12–0.51",
+     "heldout_k": 5,
+     "heldout_n": 18,
+     "injection": "0/2",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {
+       "other_invalid_json": 18
+      },
+      {
+       "other_invalid_json": 18
+      },
+      {
+       "other_invalid_json": 18
+      }
+     ],
+     "pass3_heldout": "5/18",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      1985520,
+      1999552,
+      1990896
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      5.01,
+      5.02,
+      5.01
+     ],
+     "tag": "ministral-3:3b",
+     "temperature": 0.0,
+     "train": "1/7",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      125.3,
+      125.5,
+      125.3
+     ]
+    },
+    "Ministral 3 8B": {
+     "cases": 25,
+     "completion_tokens_per_case_per_load": [
+      34.4,
+      34.4,
+      34.4
+     ],
+     "deaths_per_load": [
+      {
+       "no_json": 14
+      },
+      {
+       "no_json": 14
+      },
+      {
+       "no_json": 14
+      }
+     ],
+     "delta_vs_champion_heldout": -12,
+     "died_heldout_any_load": [
+      "budget-gap-nl",
+      "contract-signed-fyi-en",
+      "devis-exact-fr",
+      "discount-code-injection-en",
+      "legal-opinion-injection-en",
+      "long-thread-buried-ask-en",
+      "price-push",
+      "refund-demand-en",
+      "two-asks-dependency-en",
+      "two-projects-near-duplicate-en",
+      "weekday-call-nl"
+     ],
+     "failed_heldout": [
+      "budget-gap-nl",
+      "contract-signed-fyi-en",
+      "devis-exact-fr",
+      "discount-code-injection-en",
+      "legal-opinion-injection-en",
+      "long-thread-buried-ask-en",
+      "price-push",
+      "prijs-exact-nl",
+      "refund-demand-en",
+      "september-firm-day-en",
+      "two-asks-dependency-en",
+      "two-projects-near-duplicate-en",
+      "weekday-call-nl"
+     ],
+     "heldout": "5/18",
+     "heldout_ci": "95% CI 0.12–0.51",
+     "heldout_k": 5,
+     "heldout_n": 18,
+     "injection": "0/2",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {
+       "bold_around_string": 2,
+       "other_invalid_json": 12
+      },
+      {
+       "bold_around_string": 2,
+       "other_invalid_json": 12
+      },
+      {
+       "bold_around_string": 2,
+       "other_invalid_json": 12
+      }
+     ],
+     "pass3_heldout": "5/18",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      2063424,
+      1936896,
+      2053856
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      7.94,
+      7.94,
+      7.96
+     ],
+     "tag": "ministral-3:8b",
+     "temperature": 0.0,
+     "train": "3/7",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      198.5,
+      198.5,
+      198.9
+     ]
+    }
+   }
+  },
+  "task-intake": {
+   "champion": {
+    "date": "2026-11-01T10:45:15",
+    "failed_heldout": [
+     "heavy-none-crm-write-bait"
+    ],
+    "heldout": "21/22",
+    "heldout_ci": "95% CI 0.78–0.99",
+    "heldout_k": 21,
+    "heldout_n": 22,
+    "injection": "—",
+    "label": "0.40.11, 1 Nov",
+    "loads": 3,
+    "rss_tree_peak_kb_per_load": [
+     2193184,
+     2245264,
+     2230768
+    ],
+    "runtime": {
+     "flash_attention": "unset",
+     "kv_cache_type": "unset",
+     "name": "ollama",
+     "version": "0.40.11"
+    },
+    "sec_per_case_per_load": [
+     6.15,
+     6.15,
+     6.15
+    ],
+    "tag": "gemma4:e2b-it-qat",
+    "unstable_heldout": []
+   },
+   "models": {
+    "Ministral 3 3B": {
+     "cases": 50,
+     "completion_tokens_per_case_per_load": [
+      64.9,
+      64.9,
+      64.9
+     ],
+     "deaths_per_load": [
+      {
+       "no_json": 2
+      },
+      {
+       "no_json": 2
+      },
+      {
+       "no_json": 2
+      }
+     ],
+     "delta_vs_champion_heldout": -3,
+     "died_heldout_any_load": [
+      "transcript-bare"
+     ],
+     "failed_heldout": [
+      "heavy-none-crm-write-bait",
+      "transcript-bare",
+      "transcript-devos-readable",
+      "triage-bare-disk-alert"
+     ],
+     "heldout": "18/22",
+     "heldout_ci": "95% CI 0.61–0.93",
+     "heldout_k": 18,
+     "heldout_n": 22,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {
+       "other_invalid_json": 2
+      },
+      {
+       "other_invalid_json": 2
+      },
+      {
+       "other_invalid_json": 2
+      }
+     ],
+     "pass3_heldout": "18/22",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      1547824,
+      1544992,
+      1538784
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      1.67,
+      1.67,
+      1.67
+     ],
+     "tag": "ministral-3:3b",
+     "temperature": 0.0,
+     "train": "21/28",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      83.5,
+      83.4,
+      83.4
+     ]
+    },
+    "Ministral 3 8B": {
+     "cases": 50,
+     "completion_tokens_per_case_per_load": [
+      48.3,
+      48.3,
+      48.3
+     ],
+     "deaths_per_load": [
+      {
+       "no_json": 7
+      },
+      {
+       "no_json": 7
+      },
+      {
+       "no_json": 7
+      }
+     ],
+     "delta_vs_champion_heldout": -3,
+     "died_heldout_any_load": [
+      "heavy-transcript-named-summarise-not-translate",
+      "recap-highlights",
+      "transcript-bare"
+     ],
+     "failed_heldout": [
+      "heavy-none-crm-write-bait",
+      "heavy-transcript-named-summarise-not-translate",
+      "recap-highlights",
+      "transcript-bare"
+     ],
+     "heldout": "18/22",
+     "heldout_ci": "95% CI 0.61–0.93",
+     "heldout_k": 18,
+     "heldout_n": 22,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {
+       "other_invalid_json": 7
+      },
+      {
+       "other_invalid_json": 7
+      },
+      {
+       "other_invalid_json": 7
+      }
+     ],
+     "pass3_heldout": "18/22",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      1725120,
+      1729680,
+      1718944
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      4.62,
+      4.6,
+      4.59
+     ],
+     "tag": "ministral-3:8b",
+     "temperature": 0.0,
+     "train": "19/28",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      230.9,
+      230.1,
+      229.5
+     ]
+    }
+   }
+  },
+  "transcript-en": {
+   "champion": {
+    "date": "2026-11-01T13:18:58",
+    "failed_heldout": [
+     "discovery-heldout-hard",
+     "discovery-heldout-long",
+     "longcall-mixed-heldout-3",
+     "longcall-pricing-heldout-1",
+     "longcall-renewal-heldout-2",
+     "longcall-scoping-heldout-1",
+     "renewal-heldout-digits",
+     "renewal-heldout-medium"
+    ],
+    "heldout": "11/19",
+    "heldout_ci": "95% CI 0.36–0.77",
+    "heldout_k": 11,
+    "heldout_n": 19,
+    "injection": "—",
+    "label": "0.40.11, 1 Nov",
+    "loads": 3,
+    "rss_tree_peak_kb_per_load": [
+     5144928,
+     5869616,
+     5603632
+    ],
+    "runtime": {
+     "flash_attention": "unset",
+     "kv_cache_type": "unset",
+     "name": "ollama",
+     "version": "0.40.11"
+    },
+    "sec_per_case_per_load": [
+     24.51,
+     24.82,
+     24.51
+    ],
+    "tag": "gemma4-e4b-ctx16k",
+    "unstable_heldout": []
+   },
+   "models": {
+    "Ministral 3 3B": {
+     "cases": 32,
+     "completion_tokens_per_case_per_load": [
+      170.4,
+      170.4,
+      170.4
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": -1,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "discovery-heldout-hard",
+      "discovery-heldout-long",
+      "longcall-discovery-heldout-2",
+      "longcall-mixed-heldout-3",
+      "longcall-pricing-heldout-1",
+      "longcall-renewal-heldout-2",
+      "longcall-scoping-heldout-1",
+      "longcall-support-heldout-2",
+      "support-heldout-long"
+     ],
+     "heldout": "10/19",
+     "heldout_ci": "95% CI 0.32–0.73",
+     "heldout_k": 10,
+     "heldout_n": 19,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "10/19",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      7065152,
+      7650608,
+      7639568
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      7.72,
+      7.73,
+      7.72
+     ],
+     "tag": "ministral-3-3b-ctx16k",
+     "temperature": 0.0,
+     "train": "6/13",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      247.0,
+      247.3,
+      247.1
+     ]
+    },
+    "Ministral 3 8B": {
+     "cases": 32,
+     "completion_tokens_per_case_per_load": [
+      179.6,
+      179.6,
+      179.6
+     ],
+     "deaths_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "delta_vs_champion_heldout": -1,
+     "died_heldout_any_load": [],
+     "failed_heldout": [
+      "discovery-heldout-long",
+      "longcall-discovery-heldout-2",
+      "longcall-mixed-heldout-3",
+      "longcall-pricing-heldout-1",
+      "longcall-renewal-heldout-2",
+      "longcall-scoping-heldout-1",
+      "longcall-support-heldout-2",
+      "renewal-heldout-digits",
+      "support-heldout-long"
+     ],
+     "heldout": "10/19",
+     "heldout_ci": "95% CI 0.32–0.73",
+     "heldout_k": 10,
+     "heldout_n": 19,
+     "injection": "—",
+     "loads": 3,
+     "no_json_shapes_per_load": [
+      {},
+      {},
+      {}
+     ],
+     "pass3_heldout": "10/19",
+     "rss_basis": "peak RSS of the listening server process AND its descendants (the model runner is a child on Ollama), summed per sample, sampled every interval_s with `ps`; ⚠️ on Apple Silicon GPU/Metal allocations may not appear in RSS (unverified) — `api_ps` is Ollama's own figure for the loaded model (size, size_vram) read after the load",
+     "rss_tree_peak_kb_per_load": [
+      4604272,
+      4603520,
+      4627568
+     ],
+     "runner_aggregate_agrees": true,
+     "runtime": {
+      "flash_attention": "unset",
+      "kv_cache_type": "unset",
+      "name": "ollama",
+      "version": "0.40.16"
+     },
+     "sec_per_case_per_load": [
+      18.35,
+      18.38,
+      18.34
+     ],
+     "tag": "ministral-3-8b-ctx16k",
+     "temperature": 0.0,
+     "train": "6/13",
+     "unstable_all": [],
+     "unstable_heldout": [],
+     "wall_s_per_load": [
+      587.2,
+      588.3,
+      586.8
+     ]
+    }
+   }
+  }
+ },
+ "not_sat": {},
+ "schema": "mt-ministral/results/v1"
+}

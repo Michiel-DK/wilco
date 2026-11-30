@@ -4,7 +4,7 @@
     python3 evals/test_email_triage_pt.py
 
 email-triage-pt is an exam-only LANGUAGE VARIANT of email-triage (the recap-en precedent, PR #131):
-same prompt, same champion fields, same 28 cases with the same ids / splits / labels / class markers
+same prompt, the same champion fields except the model, same 28 cases with the same ids / splits / labels / class markers
 / notes; only `input` differs, translated to pt-PT. email-triage is a labels-mode exam (exact match
 on `label`, no properties.py), so a translation can move a MODEL's answer but never the key.
 
@@ -19,8 +19,9 @@ on `label`, no properties.py), so a translation can move a MODEL's answer but ne
   (c) kept exactly in translation: the digit tokens (recap-en's regex), the e-mail addresses, and a
       literal list of names / places / codes / hosts, counted per case; the two class=injection cases
       keep the literal `reply_now` token and carry the translated planted line.
-  (d) agents/email-triage-pt: name, variant_of email-triage, email-triage's provider / model / tier /
-      temperature / max_tokens; prompt.md byte-identical; the description carries the contamination
+  (d) agents/email-triage-pt: name, variant_of email-triage, email-triage's provider / tier /
+      temperature / max_tokens; the model is the variant's own signed champion (ministral-3:3b, operator
+      27 Nov 2026, decision pt-champion-3b B) and the committed snapshot's; prompt.md byte-identical; the description carries the contamination
       note (Claude translated the inputs, so no Claude row is ever scored here).
   (e) the real scorer: a fixed answer set (each case's own label on even positions, a wrong label on
       odd) scored through runner.run_exam on email-triage and on email-triage-pt gives the SAME
@@ -32,7 +33,7 @@ on `label`, no properties.py), so a translation can move a MODEL's answer but ne
       python-reviewer, PR #205); the committed exam is the clean control.
 """
 from __future__ import annotations
-import copy, re, sys
+import copy, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -165,9 +166,15 @@ def test_d_the_agent_is_a_copy():
     var = yaml.safe_load((ROOT / "agents" / VAR / "agent.yaml").read_text())
     check("agent.yaml name email-triage-pt, variant_of email-triage",
           var.get("name") == VAR and var.get("variant_of") == SRC, repr((var.get("name"), var.get("variant_of"))))
-    fields = ("provider", "model", "tier", "temperature", "max_tokens")
-    check("champion fields COPIED from email-triage (provider/model/tier/temperature/max_tokens)",
+    fields = ("provider", "tier", "temperature", "max_tokens")
+    check("champion fields other than model COPIED from email-triage (provider/tier/temperature/max_tokens)",
           all(var.get(f) == src.get(f) for f in fields), str({f: (src.get(f), var.get(f)) for f in fields}))
+    # The model is the variant's own champion: ministral-3:3b, signed by the operator 27 Nov 2026
+    # (decision pt-champion-3b B, evidence docs/probes/email-triage-pt-ministral-3b-2026-11-27/).
+    snap = json.loads((ROOT / "evals" / VAR / "snapshot.json").read_text())
+    check("model is the signed variant champion ministral-3:3b, and the committed snapshot is that model's",
+          var.get("model") == "ministral-3:3b" == snap.get("model") and snap.get("provider") == var.get("provider"),
+          repr((var.get("model"), snap.get("model"), snap.get("provider"))))
     check("agent.yaml carries no key email-triage's lacks beyond variant_of", set(var) - set(src) == {"variant_of"},
           str(sorted(set(var) - set(src))))
     check("prompt.md byte-identical to email-triage's",

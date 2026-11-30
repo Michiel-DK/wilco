@@ -1,0 +1,122 @@
+{
+ "date": "2026-11-20",
+ "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+ "harness_sha": [
+  "5ba08ce0a114937ecd9ccea41758e0adbf4645bc"
+ ],
+ "hub_id": "google/gemma-4-E2B-it",
+ "licence_first_line": "Apache License",
+ "machine": "MacBookPro18,1, 16 GB, macOS 14.3.1",
+ "parameter_size": "4.6B",
+ "per_exam": {
+  "call-fields": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "gemma4-e2b-ctx16k",
+   "window_seen_in_ollama_ps": [
+    16384
+   ]
+  },
+  "crm-followup": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "gemma4-e2b-ctx16k",
+   "window_seen_in_ollama_ps": [
+    16384
+   ]
+  },
+  "email-triage": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "gemma4:e2b-it-qat",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "expense-categorization": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "gemma4:e2b-it-qat",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "recap": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "gemma4:e2b-it-qat",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "recap-en": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "gemma4:e2b-it-qat",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "reply-draft": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "gemma4:e2b-it-qat",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "task-intake": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "gemma4:e2b-it-qat",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "transcript-en": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "gemma4-e2b-ctx16k",
+   "window_seen_in_ollama_ps": [
+    16384
+   ]
+  }
+ },
+ "quantisation": "Q4_0",
+ "schema": "model-table/row/v1",
+ "server": "ollama",
+ "server_version": [
+  "0.40.16"
+ ],
+ "tag": "gemma4:e2b-it-qat",
+ "vendor": "Google",
+ "window_variant_digest": "7f16fd316739ff537c98598be0f48b97dd600d362617eae1c7739bd2cf815cfa",
+ "window_variant_tag": "gemma4-e2b-ctx16k:latest"
+}

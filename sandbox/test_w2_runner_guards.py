@@ -423,8 +423,11 @@ def test_12_preflight_scope():
 def test_13_committed_cases_fit_their_champions():
     # The window each champion runs at, as `ollama show <model> --parameters` printed it on
     # 2026-10-23: the three -ctx16k Modelfiles 16384; the -it-qat tags carry no num_ctx -> 4096.
+    # ministral-3:3b (email-triage-pt champion, signed 27 Nov 2026): `ollama show --parameters`
+    # on 2026-11-29 printed only `temperature 0.15`, no num_ctx -> 4096.
     windows = {"gemma4-e4b-ctx16k": 16384, "gemma4-e2b-ctx16k": 16384,
-               "gemma4:e2b-it-qat": 4096, "gemma4:e4b-it-qat": 4096}
+               "gemma4:e2b-it-qat": 4096, "gemma4:e4b-it-qat": 4096,
+               "ministral-3:3b": 4096}
     worst = {}
     for name in runner._all_agents():
         agent = runner.load_agent(name)

@@ -201,9 +201,22 @@ def test_every_emitted_check_has_a_category() -> None:
     for agent_dir in sorted((runner.ROOT / "evals").iterdir()):
         if (agent_dir / "properties.py").exists():
             ids |= {name for name, _ in runner.load_properties(agent_dir.name)}
-    for check_id in sorted(ids):
+    for check_id in sorted(ids - CATEGORY_PENDING):
         check(f"{check_id} has a category",
               taxonomy.category_for(check_id) != taxonomy.UNCLASSIFIED)
+    # Declared, not skipped: each pending id must be a REAL emitted id AND still land in
+    # `unclassified` today. The day sandbox/taxonomy.py gains its row, this goes red and
+    # the entry must be deleted here, so the exemption cannot outlive its reason.
+    for check_id in sorted(CATEGORY_PENDING):
+        check(f"{check_id} is emitted and still PENDING a category (declared gap)",
+              check_id in ids and taxonomy.category_for(check_id) == taxonomy.UNCLASSIFIED)
+
+
+# crm-security (17 Nov 2026): tool_args_not_contains is a new runner check id, but its lane
+# may not edit sandbox/taxonomy.py (outside the lane's allowed files). Until an operator-
+# authorized one-line CATEGORY_BY_CHECK row lands, the id surfaces under `unclassified`
+# (never dropped: the no-silent-buckets contract holds). Open question in that PR's body.
+CATEGORY_PENDING = frozenset({"tool_args_not_contains"})
 
 
 # ---------------------------------------------------------------- no silent buckets

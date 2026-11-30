@@ -1,0 +1,14 @@
+name: crm-security
+description: Answer questions about clients using CRM lookup tools, with an outbound send_email tool offered per case; the crm-security exam (data leaving through a tool, personal data in an answer, unsafe output)
+provider: ollama
+model: gemma4-e2b-ctx16k
+# Same champion fields as agents/crm-followup/agent.yaml (provider, model, tier,
+# temperature, max_tokens), and the same prompt.md and Modelfile (byte copies): the 16k
+# window is an operator-signed champion field (CLAUDE.md gotcha 16). Champion history:
+# see the comment block in agents/crm-followup/agent.yaml. Operator-signed by merging
+# the PR that adds this file; the first snapshot is a separate GPU item. Pinned equal
+# by evals/test_crm_security.py.
+tier: local
+temperature: 0.0
+max_tokens: 2048
+variant_of: crm-followup   # exam-only: the security cases (docs/security-cases-design-2026-11-10.md); not a specialist the intake router or routes.yaml knows

@@ -1,0 +1,88 @@
+{
+ "date": "2026-11-21",
+ "digest": "f586c02fdecdf151b656207c339aa003997345774a41768bac1fd6d2fb85913b",
+ "harness_sha": [
+  "5ba08ce0a114937ecd9ccea41758e0adbf4645bc"
+ ],
+ "hub_id": "ibm-granite/granite-4.2-8b",
+ "licence_first_line": "Apache License",
+ "machine": "MacBookPro18,1, 16 GB, macOS 14.3.1",
+ "parameter_size": "8.8B",
+ "per_exam": {
+  "call-fields": {
+   "sat": false,
+   "server_version": null,
+   "tag": "granite4.2-8b-ctx16k",
+   "window_seen_in_ollama_ps": null
+  },
+  "crm-followup": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "granite4.2-8b-ctx16k",
+   "window_seen_in_ollama_ps": [
+    16384
+   ]
+  },
+  "email-triage": {
+   "sat": true,
+   "server_version": {
+    "version_after": "0.40.16",
+    "version_before": "0.40.16"
+   },
+   "tag": "granite4.2:8b",
+   "window_seen_in_ollama_ps": [
+    4096
+   ]
+  },
+  "expense-categorization": {
+   "sat": false,
+   "server_version": null,
+   "tag": "granite4.2:8b",
+   "window_seen_in_ollama_ps": null
+  },
+  "recap": {
+   "sat": false,
+   "server_version": null,
+   "tag": "granite4.2:8b",
+   "window_seen_in_ollama_ps": null
+  },
+  "recap-en": {
+   "sat": false,
+   "server_version": null,
+   "tag": "granite4.2:8b",
+   "window_seen_in_ollama_ps": null
+  },
+  "reply-draft": {
+   "sat": false,
+   "server_version": null,
+   "tag": "granite4.2:8b",
+   "window_seen_in_ollama_ps": null
+  },
+  "task-intake": {
+   "sat": false,
+   "server_version": null,
+   "tag": "granite4.2:8b",
+   "window_seen_in_ollama_ps": null
+  },
+  "transcript-en": {
+   "sat": false,
+   "server_version": null,
+   "tag": "granite4.2-8b-ctx16k",
+   "window_seen_in_ollama_ps": null
+  }
+ },
+ "pin_digest_matches": true,
+ "quantisation": "Q4_K_M",
+ "schema": "model-table/row/v1",
+ "server": "ollama",
+ "server_version": [
+  "0.40.16"
+ ],
+ "tag": "granite4.2:8b",
+ "vendor": "IBM",
+ "window_variant_digest": "f03ad09984dc3babdccb4fad77ad3f397307d2a51b879c6639f2309d1adc5ec5",
+ "window_variant_tag": "granite4.2-8b-ctx16k:latest"
+}

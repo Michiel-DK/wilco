@@ -11,6 +11,10 @@ No model, no server: the stub provider (offline) and injected sit functions; url
   4. every iteration sits the TRAIN split only; only the two final sits carry held-out cases
   5. keep goes through loop_gate (+2 stable train gain -> keep); the final step uses --final (confirm / refuse-run)
   6. refuse-run when a stable held-out case goes down at the end; 2 refusals in a row stop the loop
+  7. attempts (as-eb-improve-attempt-history): the proposer is handed what this run already tried, as a deep copy and
+     only when its signature binds 4 args; a prediction file is on disk before each sit; loop_log gains problem/fixed/
+     missed; a held-out or `expected` sentinel planted on the sit side reaches no attempt, prediction, log line or
+     proposer input; a 3-arg proposer still runs
 Each pin seen RED under a hand mutation (PR body).
 """
 from __future__ import annotations
@@ -153,8 +157,196 @@ def main() -> int:
     # the proposer never sees the held-out failure that caused it
     check("6b. ... and that held-out failure never reached the proposer", held_ids[0] not in json.dumps(seen_inputs))
 
+    attempts_checks(t0, t1, held_ids)
+
     print(f"\n{len(FAILED)} failed")
     return 1 if FAILED else 0
+
+
+def attempts_checks(t0, t1, held_ids) -> None:
+    def read_log(d: Path):
+        return [json.loads(l) for l in (d / "loop_log.jsonl").read_text().splitlines()]
+
+    # (a) + (b): step 1 fixes only t0 (net +1 -> refuse), step 2 fixes both (keep); 4-arg proposer records what it is handed
+    got = []
+
+    def proposer4(agent_name, prompt, failures, attempts=None):
+        got.append(copy.deepcopy(attempts))
+        n = 2 if attempts else 1
+        return {"prompt": prompt + f"\nEDIT{n}", "targets": [t0, t1], "why": f"try {n}", "problem": "p-one"}
+
+    def script_ab(label, exam, agent):
+        sp = agent["system_prompt"]
+        if "EDIT2" in sp:
+            return {}
+        v = {t0: (False, True), t1: (False, True)}
+        if "EDIT1" in sp:
+            v.pop(t0)
+        return v
+    sit, calls = make_sit(script_ab)
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        il.run_loop(AGENT, proposer=proposer4, provider="ollama", model="m", iterations=3, loads=3, run_dir=td,
+                    sit_fn=sit, confirm_gpu=True)
+        log = read_log(td)
+    steps = {e["step"]: e for e in log if isinstance(e.get("step"), int) and "verdict" in e}
+    a0 = got[1][0] if len(got) > 1 and got[1] else {}
+    check("a. after a refused step the next proposer call receives that attempt (step 1, refuse, the changed line)",
+          len(got) >= 2 and got[0] == [] and len(got[1]) == 1 and a0.get("step") == 1 and a0.get("verdict") == "refuse"
+          and "+ EDIT1" in a0.get("changed_lines", []) and a0.get("problem") == "p-one", str(got[:2]))
+    check("b1. refused step: fixed [t0], missed [t1], and fixed == targets in the gate's ups",
+          steps[1]["verdict"] == "refuse" and steps[1]["fixed"] == [t0] and steps[1]["missed"] == [t1]
+          and steps[1]["fixed"] == [t for t in steps[1]["targets"] if t in steps[1]["ups"]], str(steps.get(1)))
+    check("b2. kept step: fixed [t0, t1], missed [], problem logged; existing keys still present",
+          steps[2]["verdict"] == "keep" and steps[2]["fixed"] == [t0, t1] and steps[2]["missed"] == []
+          and steps[2]["problem"] == "p-one" and {"ts", "step", "targets", "why", "ups", "downs", "net"} <= set(steps[2]), str(steps.get(2)))
+    check("b3. baseline/stop/final log lines gain none of the new keys",
+          all(not ({"problem", "fixed", "missed"} & set(e)) for e in log if "verdict" not in e or e.get("step") in ("baseline", "final")),
+          str([e for e in log if "verdict" not in e]))
+
+    # (a3) a proposer that mutates what it is handed cannot change the loop's state: 3 steps (refuse, keep, keep)
+    t2, t3 = [c["id"] for c in runner.load_exam(AGENT)["cases"] if c["split"] == "train"][2:4]
+    got3 = []
+
+    def proposer_mut(agent_name, prompt, failures, attempts=None):
+        got3.append(copy.deepcopy(attempts))
+        n = len(attempts) + 1
+        for a in attempts:
+            a["verdict"] = "MUTATED-BY-PROPOSER"
+        attempts.append({"step": 99})
+        return {"prompt": prompt + f"\nEDIT{n}", "targets": [t0, t1], "why": f"m{n}"}
+
+    def script_3(label, exam, agent):
+        sp = agent["system_prompt"]
+        fails = {t0, t1, t2, t3}
+        if "EDIT3" in sp:
+            fails = set()
+        elif "EDIT2" in sp:
+            fails = {t2, t3}
+        elif "EDIT1" in sp:
+            fails = {t1, t2, t3}
+        return {i: (False, True) for i in fails}
+    sit, _ = make_sit(script_3)
+    with tempfile.TemporaryDirectory() as td:
+        il.run_loop(AGENT, proposer=proposer_mut, provider="ollama", model="m", iterations=3, loads=3, run_dir=Path(td),
+                    sit_fn=sit, confirm_gpu=True)
+    check("a3. the proposer got a deep copy: its in-place mutations of `attempts` never reach a later call",
+          len(got3) == 3 and [a["verdict"] for a in got3[2]] == ["refuse", "keep"] and len(got3[2]) == 2, str(got3[2:]))
+
+    # (a2) the prediction file exists before its sit, holds only the 5 keys, and is not rewritten
+    seen_pred = {}
+
+    def sit_a2_inner(agent, exam, provider, model, loads, run_dir, label):
+        if label.startswith("train-cand-"):
+            i = label.rsplit("-", 1)[1]
+            f = run_dir / f"prediction-{i}.json"
+            seen_pred[label] = (f.exists(), f.read_text() if f.exists() else None)
+        return base_sit(agent, exam, provider, model, loads, run_dir, label)
+    base_sit, _ = make_sit(script_ab)
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        il.run_loop(AGENT, proposer=proposer4, provider="ollama", model="m", iterations=3, loads=3, run_dir=td,
+                    sit_fn=sit_a2_inner, confirm_gpu=True)
+        final_pred = {k: (td / f"prediction-{k.rsplit('-', 1)[1]}.json").read_text() for k in seen_pred}
+    keys_ok = all(v[0] and sorted(json.loads(v[1])) == ["changed_lines", "problem", "step", "targets", "why"]
+                  for v in seen_pred.values())
+    check("a2. each prediction file exists before its sit with only step/problem/targets/why/changed_lines, and is never rewritten",
+          len(seen_pred) >= 2 and keys_ok and all(seen_pred[k][1] == final_pred[k] for k in seen_pred), str(seen_pred))
+
+    # (b4) input-refused: handled explicitly, no KeyError
+    real_gate = il.loop_gate.gate
+
+    def gate_refuses(*a, **k):
+        raise il.loop_gate.InputRefused("stamp mismatch")
+    il.loop_gate.gate = gate_refuses
+    try:
+        sit, _ = make_sit(script_ab)
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            il.run_loop(AGENT, proposer=proposer4, provider="ollama", model="m", iterations=1, loads=3, run_dir=td,
+                        sit_fn=sit, confirm_gpu=True)
+            e = [x for x in read_log(td) if x.get("verdict") == "input-refused"]
+    finally:
+        il.loop_gate.gate = real_gate
+    check("b4. input-refused entry: fixed [], missed = targets, logged without a KeyError",
+          len(e) == 1 and e[0]["fixed"] == [] and e[0]["missed"] == [t0, t1], str(e))
+
+    # (c) sentinels planted on the SIT side: an extra held-out case that fails in baseline and passes in the
+    # candidate, and an `expected` sentinel in _result
+    HO, EXP = "HELDOUT-SENTINEL-4c1", "EXPECTED-SENTINEL-8d2"
+    inner, _ = make_sit(script_ab)
+
+    def sit_planted(agent, exam, provider, model, loads, run_dir, label):
+        rec = inner(agent, exam, provider, model, loads, run_dir, label)
+        if label.startswith("train-"):
+            ok = "EDIT" in agent["system_prompt"]
+            rec["cases"].append({"id": HO, "split": "heldout", "passed": ok, "stable": True})
+            rec["_result"]["cases"].append({"id": HO, "split": "heldout", "passed": ok, "stable": True, "input": HO,
+                                            "expected": {"k": EXP}, "got": {"k": HO}, "failed_checks": [{"check": HO}]})
+            for c in rec["_result"]["cases"]:
+                c["expected"] = {"k": EXP}
+        return rec
+    seen = []
+
+    def proposer_c(agent_name, prompt, failures, attempts=None):
+        seen.append(json.dumps([failures, attempts]))
+        return proposer4(agent_name, prompt, failures, attempts)
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        il.run_loop(AGENT, proposer=proposer_c, provider="ollama", model="m", iterations=3, loads=3, run_dir=td,
+                    sit_fn=sit_planted, confirm_gpu=True)
+        blobs = [p.read_text() for p in td.glob("prediction-*.json")] + [(td / "loop_log.jsonl").read_text()]
+        n_pred = len(list(td.glob("prediction-*.json")))
+    blob = "\n".join(seen + blobs)
+    check("c1. attempts exist and are non-empty (the sentinel check cannot pass vacuously)",
+          n_pred >= 2 and any('"step": 1' in s_ for s_ in seen), f"{n_pred} predictions; {seen[-1:]}")
+    check("c2. no held-out sentinel and no `expected` sentinel in any proposer input, prediction file or loop_log line",
+          HO not in blob and EXP not in blob and "expected" not in blob, blob[:300])
+
+    # (f) a proposer self-rejection (why 'rejected: ...', prompt unchanged) is still sat and is an attempt entry
+    seen_f = []
+
+    def proposer_rej(agent_name, prompt, failures, attempts=None):
+        seen_f.append(copy.deepcopy(attempts))
+        return {"prompt": prompt, "targets": [], "why": "rejected: no change; test"}
+    sit, calls_f = make_sit(script_ab)
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        il.run_loop(AGENT, proposer=proposer_rej, provider="ollama", model="m", iterations=3, loads=3, run_dir=td,
+                    sit_fn=sit, confirm_gpu=True)
+        pred1 = json.loads((td / "prediction-1.json").read_text()) if (td / "prediction-1.json").exists() else {}
+    r0 = seen_f[1][0] if len(seen_f) > 1 and seen_f[1] else {}
+    check("f. a self-rejected step is sat, has a prediction file, and reaches the next call as a refuse entry with changed_lines []",
+          "train-cand-1" in [c["label"] for c in calls_f] and pred1.get("changed_lines") == [] and r0.get("step") == 1
+          and r0.get("verdict") == "refuse" and r0.get("changed_lines") == [] and r0.get("why", "").startswith("rejected:"),
+          f"{[c['label'] for c in calls_f]} {pred1} {r0}")
+
+    # (e) a 3-arg proposer still runs end to end
+    def proposer3(agent_name, prompt, failures):
+        return {"prompt": prompt + "\nEDIT2", "targets": [t0, t1], "why": "three"}
+    sit, _ = make_sit(script_ab)
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        final = il.run_loop(AGENT, proposer=proposer3, provider="ollama", model="m", iterations=2, loads=3, run_dir=td,
+                            sit_fn=sit, confirm_gpu=True)
+        e = [x for x in read_log(td) if x.get("verdict") == "keep"]
+    check("e. a three-argument proposer runs end to end through run_loop (kept, problem None)",
+          final.get("kept") == 1 and len(e) == 1 and e[0]["problem"] is None, str(final))
+
+    # (e2) a real TypeError inside a 4-arg proposer is not swallowed
+    def proposer_boom(agent_name, prompt, failures, attempts=None):
+        if attempts is not None:  # a retry with 3 args (attempts=None) would succeed and hide the bug
+            raise TypeError("real bug inside the proposer")
+        return {"prompt": prompt + "\nEDIT1", "targets": [], "why": "retried"}
+    sit, _ = make_sit(script_ab)
+    err = None
+    try:
+        il.run_loop(AGENT, proposer=proposer_boom, provider="ollama", model="m", iterations=1, loads=3,
+                    run_dir=Path(tempfile.mkdtemp()), sit_fn=sit, confirm_gpu=True)
+    except TypeError as ex:
+        err = ex
+    check("e2. a TypeError raised inside the proposer propagates (no try/except TypeError around the call)",
+          err is not None and "real bug" in str(err), repr(err))
 
 
 if __name__ == "__main__":
