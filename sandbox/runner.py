@@ -1247,6 +1247,31 @@ def _date_parts(tok: str):
     return tuple(sorted(int(p) for p in parts)) if len(parts) >= 2 else None
 
 
+_SCALE_WORDS = {"k": 3, "thousand": 3, "m": 6, "million": 6, "mln": 6, "bn": 9, "b": 9, "billion": 9}
+_SCALE_RE = re.compile(r"\s?(k|K|thousand|M|m|million|mln|bn|B|billion)\b")
+
+
+def _scaled_value(tok: str, after: str):
+    """Rule A of trace-false-refusals (1 Dec 2026): the digit string of a number
+    written with a scale word or suffix right after it ('1.5M', '€0.5M', '250k',
+    '2 million'), or None. Only a plain mantissa scales (digits, at most one '.'
+    decimal point): a comma or a date-shaped token is never read as money here. The
+    product must be a whole number ('1.2345k' is None), computed in Decimal so
+    1.1M is 1100000 and not a float artefact. The suffix needs a word boundary after
+    it, so '3 months', '5 min' and '3 Mertens' carry no scale. Matched against the
+    corpus by the caller with the same _norm_digits substring as any number."""
+    from decimal import Decimal
+    if not re.fullmatch(r"\d+(\.\d+)?", tok):
+        return None
+    m = _SCALE_RE.match(after)
+    if not m:
+        return None
+    v = Decimal(tok) * (Decimal(10) ** _SCALE_WORDS[m.group(1).lower()])
+    if v != v.to_integral_value():
+        return None
+    return str(int(v))
+
+
 def _norm_digits(text: str) -> str:
     """Strip digit-grouping and date punctuation, same normalization answer_contains
     uses — '9,000' and '9000' are the same number, not two facts. '-' and '/' are
@@ -1483,9 +1508,17 @@ def _error_recovery_failures(er: dict, answer: str, trace: dict,
          + " " + input_text).lower()))
     flagged: dict = {}
     for m in re.finditer(r"\b[A-Z][a-z]{2,}\b", answer):
-        prev = answer[:m.start()].rstrip()
+        before = answer[:m.start()]
+        prev = before.rstrip()
         if not prev or prev[-1] in ".!?;:\"'({[—-":
             continue  # sentence-initial (or quote/paren-opening) capital
+        # Rule B (trace-false-refusals, 1 Dec 2026): a word that opens a new line is
+        # sentence-initial too. rstrip() above eats the newline, so the raw gap is
+        # read: "(Savrelle Learning)\n\nBecause ..." skipped "Because" nowhere before,
+        # since ')' is not a sentence end. Only whitespace containing a newline counts;
+        # "(Savrelle Learning) Because" on one line is still checked.
+        if "\n" in before[len(prev):]:
+            continue
         w = m.group().lower()
         if w in corpus_words:
             continue
@@ -1690,9 +1723,18 @@ def score_trajectory(parsed: dict, trace: dict, expected: dict,
     # both passed. Caught by the verify-gate refuter 2026-07-22; it defeated the exact
     # fabrication this check exists to catch (MiniCPM5's invented last-contact date).
     # Keeping '-' and '/' inside the token makes a date one indivisible fact.
-    for tok in re.findall(r"\d[\d.,/-]*", answer):
-        tok = tok.rstrip(".,/-")          # trailing separator is punctuation, not data
+    for tok_m in re.finditer(r"\d[\d.,/-]*", answer):
+        tok = tok_m.group().rstrip(".,/-")  # trailing separator is punctuation, not data
         if not tok:
+            continue
+        # Rule A (trace-false-refusals, 1 Dec 2026): money restated with a scale word
+        # ("€1.5M" for a tool's 1500000) is grounded when the SCALED value is in the
+        # corpus, by the same digit-normalised substring as a plain number below. It
+        # only ADDS a way to ground: on a scaled miss the token falls through to
+        # today's path unchanged, so an input echo ("EUR 3.5M" in the question) stays
+        # grounded and no answer the old rule paid is refused. See _scaled_value.
+        scaled = _scaled_value(tok, answer[tok_m.start() + len(tok):])
+        if scaled is not None and scaled in corpus:
             continue
         # Exempt only genuinely bare small integers ("two of the 3 deals"). A token
         # with a separator is a compound fact (a date, a version) and is never exempt.
