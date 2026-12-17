@@ -23,7 +23,7 @@ comparison.
 - 8B-class build per family, the 4k tag each mt row used on email-triage: `granite4.2:8b` (f586c02fdecd), `ministral-3:8b`
   (1922accd5827), `qwen3:8b` (500a1f067a9f). For Gemma, "the 8B-class build" and "the 4B build the Gemma rows used" are the same tag:
   `gemma4:e4b-it-qat` (ee6656371218, 7.5B parameters with the embeddings, E4B). So Gemma contributes one sit. All four digests equal
-  `$SCHED_ROOT/data/model-table/pin.json` and `ollama list` (checked this session).
+  a private pin file and `ollama list` (checked this session).
 - **Not sat because no model-table probe is merged for the family:** Meta (`llama3.1:latest`, 8.0B, pin status first-pass) and
   Microsoft (`phi4-mini:latest`, 3.8B: the pin holds no 8B-class Phi build at all). Neither has an `mt-*` folder or branch on origin.
 - **Out of scope by the brief, named on purpose:** `ministral-3:3b`. It scored **19/20** held-out on the *source* email-triage exam

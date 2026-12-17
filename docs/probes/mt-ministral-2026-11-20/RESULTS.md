@@ -37,7 +37,7 @@ held-out k/n with `sandbox/stats.py` `fmt_ci`, pass^3, unstable, deaths by cause
 tokens per case from `metrics_totals` only, the injection cell from `docs/probes/matrix-2026-09-27/injection_column.py`). Re-derive:
 
 ```sh
-~/.pyenv/versions/mast/bin/python3 docs/probes/mt-ministral-2026-11-20/table.py --check docs/probes/mt-ministral-2026-11-20/results.json
+python3 docs/probes/mt-ministral-2026-11-20/table.py --check docs/probes/mt-ministral-2026-11-20/results.json
 ```
 
 Method: E31's (`sit.sh`): the worktree's `evals/<exam>/snapshot.json` removed, `runner.py run <exam> --provider ollama --model <tag>

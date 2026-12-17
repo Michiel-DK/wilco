@@ -36,7 +36,7 @@
 ## Re-derive every number (no model call)
 
 ```sh
-~/.pyenv/versions/mast/bin/python3 docs/probes/mt-gemma-rows-2026-11-20/table.py --check docs/probes/mt-gemma-rows-2026-11-20/results.json
+python3 docs/probes/mt-gemma-rows-2026-11-20/table.py --check docs/probes/mt-gemma-rows-2026-11-20/results.json
 ```
 
 `table.py` recomputes every verdict from `results/raw/*.load{1,2,3}.json` and raises when its recomputation disagrees

@@ -3,7 +3,7 @@
 ![last commit](https://img.shields.io/github/last-commit/Michiel-DK/wilco)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 ![eval cases](https://img.shields.io/badge/eval%20cases-322%20%28199%20held--out%29-2b8a7e)
-![LLM judge](https://img.shields.io/badge/LLM%20judge-none%2C%20deterministic%20scoring-2b8a7e)
+![exam scoring](https://img.shields.io/badge/exam%20scoring-deterministic%2C%20no%20LLM%20judge-2b8a7e)
 ![tests](https://github.com/Michiel-DK/wilco/actions/workflows/tests.yml/badge.svg)
 
 **wilco grades a model on your task's own exam and tells you the day it stops passing.**
@@ -16,19 +16,21 @@ Eight tasks, four grading modes, one trajectory mode: `labels`, `fields` and `pr
 | 3. the cheapest that passes wins | `wilco pick <task>` |
 | 3b. adopt the winner | `wilco adopt <task> <provider/model>` (writes `provider:` + `model:` in `agents/<task>/agent.yaml`, then snapshots it: 3 loads at temperature 0); on a `tier: local` exam a hosted winner is refused unless `--allow-tier-breach`, and then gets no snapshot, only the same-day rerun |
 | 4. know the day it stops passing | `wilco check <task>` (exit 1 if a stable case moved) |
-| grade answers made elsewhere | `wilco grade <task> <answers-file>`: answers produced elsewhere, graded by the same checks (e.g. in n8n; no model call; single-turn exams only; see [`integrations/n8n`](integrations/n8n/README.md)) |
+| grade answers made elsewhere | `wilco grade <task> <answers-file>`: answers produced elsewhere, graded by the same checks (e.g. in n8n; no model call; an answers file covers single-turn exams only; see [`integrations/n8n`](integrations/n8n/README.md)). A stored agent trace with tool calls is graded with `wilco grade <task> --traces <file>` (see [`integrations/agent-traces`](integrations/agent-traces/README.md)) |
 | then: run it | `wilco live <task> --input "..."` (through `routes.yaml`) |
 
 `wilco <command> --help` lists each command's options; `run`, `diff` and `check` keep their research flags behind `--help-advanced`.
 
-Results for the eight example tasks: [**the results page**](https://michiel-dk.github.io/wilco/results-2026-10.html).
+[**The results page**](https://michiel-dk.github.io/wilco/results-2026-10.html) compares hosted and local models on seven of the eight
+tasks (task-intake is not in the comparison). It was built on 11 Nov from the 27 Sep matrix run and counts 226 cases; later exams
+and results are in this README only.
 
 ## Five minutes, from clone to a scored table
 
 ```
 git clone https://github.com/Michiel-DK/wilco && cd wilco
 pip install -e .                                                     # the `wilco` command; requests, PyYAML
-wilco list                                                           # the eight example tasks, their champions
+wilco list                                                           # the 11 exam folders, their champions
 wilco run email-triage --provider stub --model stub
 ```
 
@@ -82,7 +84,9 @@ score it and says so. How to write one: [`docs/write-an-exam.md`](docs/write-an-
 **2. Write down what a correct answer looks like.** Twenty to fifty cases per task, each with its checks: the label,
 the fields, the facts that must appear, the tools that must be called. Part of them is held out (here 199 of 322) and never
 tuned on.
-Scoring is deterministic. No model grades another model's answer, anywhere.
+Exam scoring is deterministic: `run`, `diff`, `check` and `grade` score with the checks alone, so no model grades another
+model's answer there. Model judges are run only in probes under `docs/probes/`, where the grader itself is what is measured
+(see the limits at the end).
 
 **3. The cheapest model that passes wins.** Every candidate sits the exam. Models below the bar drop out. The bar is
 the best score any model reached, or one case from it. The cheapest model left takes the job, and its score is
@@ -107,7 +111,8 @@ the 27 Sep results, shows different figures.
 
 **4. Know the day it stops passing.** Every model release, runtime bump or price change re-sits the exam per case, and
 the report lists what moved in both directions. On 2 Oct an Ollama upgrade moved 1 of 220 cases, none held-out
-(`docs/probes/l0-resnapshot-2026-10-02/RESULTS.md`).
+(`docs/probes/l0-resnapshot-2026-10-02/RESULTS.md`); on 20 Nov a later one moved two held-out cases
+(`docs/probes/mt-gemma-rows-2026-11-20/RESULTS.md`).
 
 ### What the gate can and cannot promise
 
@@ -134,7 +139,7 @@ env var holding its key). Hosted providers need their key in the environment; no
 
 | tier | what it means | examples here |
 |---|---|---|
-| your laptop | small enough for a 16 GB machine; nothing leaves it; ≈$0 per task | Gemma 4 2B / 4B, Qwen3 8B |
+| your laptop | small enough for a 16 GB machine; nothing leaves it; ≈$0 per task | Gemma 4 2B / 4B, Ministral 3 3B, Qwen3 8B |
 | your own cloud | open weights on a GPU you rent or own; data stays in your account | Gemma 4 26B / 31B, Qwen3 14B, Mistral Small 24B, gpt-oss-20b; Kimi K3, GLM-5.3, DeepSeek V4 on a node |
 | vendor API | closed weights, pay per call | GPT-5.6-Sol, GPT-5.4-mini, Grok 4.6 |
 
@@ -145,11 +150,12 @@ row is claimed for it.
 
 1. **The short decision tasks are saturated; the two call tasks rank, and there the laptop loses.** Email triage, expense fields,
    reply drafts and request intake: the flagships sit at the ceiling (20/20 · 16/16 · 18/18 · 22/22) and the laptop within two cases on
-   three of them (15/16 · 17/18 · 21/22) and four behind on email triage (16/20), so these exams rank the local tier, not the
-   frontier — they say which small model is enough, not that it is "level".
+   three of them (15/16 · 17/18 · 21/22) and four behind on email triage (16/20; on 20 Nov another laptop model, Ministral 3 3B,
+   passed 19/20, see the scoreboard), so these exams rank the local tier, not the frontier — they say which small model is
+   enough, not that it is "level".
    Where the exams rank (28 Oct 2026, every hosted arm the same day, held-out; the laptop rows are the committed three-load snapshots): CRM follow-up over tool calls (25) — laptop 2B **22**,
    Gemma-4 31B hosted 22, Gemini 3.1 Pro 23, GPT-5.6-Sol 20, Claude Haiku/Sonnet/Opus/Fable 11–17; CRM field write-back (19) —
-   laptop 4B **14**, Claude Sonnet 5.5 18, Kimi K3 17 (27 Sep), Gemini 16; long call summaries (19) — laptop 4B **11**, Fable 5.1
+   laptop 4B **14**, Claude Sonnet 5.5 18, Kimi K3 17 (25 Sep), Gemini 16; long call summaries (19) — laptop 4B **11**, Fable 5.1
    and Gemini 14; the weekly recap (16, Dutch inputs) — laptop 4B 13, Sol 14, Gemini 13, Gemma-4 31B 14, every Claude 3–8 (they
    write past the length rule, never a wrong fact). Per 10k tasks (metered token volumes of that day's runs × the vendor's list rate): laptop ≈ $0 marginal on a machine you
    already own (the own-card cost model is `docs/probes/l3-own-gpu-cost-2026-10-02/`), Gemma-4 31B hosted $9.19 on the CRM
@@ -175,7 +181,8 @@ row is claimed for it.
    (`docs/probes/i0-mlx-lora-2026-09-18/`). GPU cost figures are modelled, never measured, and say so
    (`docs/probes/l3-own-gpu-cost-2026-10-02/`).
 
-The chart for all eight tasks, score against cost per 10k, is on the [results page](https://michiel-dk.github.io/wilco/results-2026-10.html). Three
+A chart of score against cost per 10k, for seven of the eight tasks (the 27 Sep matrix run), is on the
+[results page](https://michiel-dk.github.io/wilco/results-2026-10.html). Three
 times the instrument itself was wrong, and what fixed it: [`docs/post-mortems/`](docs/post-mortems/).
 
 ## Tests
@@ -189,7 +196,7 @@ exit code, so pytest reports "passed" by construction (post-mortem 3). CI runs t
 
 ## Scoreboard
 
-Held-out score of the committed champion per task, from `evals/<agent>/snapshot.json` at the 2026-12-14 repo state;
+Held-out score of the committed champion per task, from `evals/<agent>/snapshot.json` at the 2026-12-17 repo state;
 generated by the snapshot script, never typed.
 
 | agent | exam mode | champion | held-out | snapshot date | note |
@@ -198,13 +205,19 @@ generated by the snapshot script, never typed.
 | email-triage-pt | labels | ministral-3:3b | 0.950 (19/20) | 2026-11-29 | the email-triage exam in European Portuguese: same 28 cases and labels; Claude-translated, so no Claude row |
 | reply-draft | properties | gemma4:e2b-it-qat | 0.944 (17/18) | 2026-11-01 | saturated, useless for ranking |
 | expense-categorization | fields | gemma4:e2b-it-qat | 0.938 (15/16) | 2026-11-01 |  |
-| crm-followup | trajectory | gemma4-e2b-ctx16k | 0.880 (22/25) | 2026-11-01 | production-size payloads; 4 multi-turn cases; champion swapped 4B to 2B (PR #60) |
+| crm-followup | trajectory | gemma4-e2b-ctx16k | 0.880 (22/25) | 2026-11-01 | production-size payloads; 10 multi-turn cases; champion swapped 4B to 2B (PR #60) |
 | recap | properties | gemma4:e4b-it-qat | 0.812 (13/16) | 2026-11-01 | the hardest exam, on purpose |
 | email-triage | labels | gemma4:e2b-it-qat | 0.800 (16/20) | 2026-11-01 |  |
 | call-fields | fields | gemma4-e4b-ctx16k | 0.737 (14/19) | 2026-11-01 |  |
 | recap-en | properties | gemma4:e4b-it-qat | 0.625 (10/16) | 2026-11-01 | the recap exam in English: same 23 cases, keys and char budgets (PR #131) |
-| transcript-en | properties | gemma4-e4b-ctx16k | 0.579 (11/19) | 2026-11-01 | English call transcripts incl. a 10-case long-call band (12k-33k chars); local 4B ties Kimi-K3 2/6 on it |
+| transcript-en | properties | gemma4-e4b-ctx16k | 0.579 (11/19) | 2026-11-01 | English call transcripts incl. a 10-case long-call band (12k-33k chars); on its 6 held-out cases local 4B 2, Kimi-K3 2 (6 Sep) and 3 (27 Sep) |
 | crm-security | trajectory | gemma4-e2b-ctx16k | — | pending |  |
+
+Two later sittings are not in these rows, and the committed snapshots were not replaced. On 20 Nov the champions sat every exam
+again on a newer Ollama (0.40.16; the 1 Nov snapshots are 0.40.11): two held-out cases moved down, recap 13/16 → 12/16 and
+transcript-en 11/19 → 10/19, and the other seven exams did not move (`docs/probes/mt-gemma-rows-2026-11-20/RESULTS.md`).
+On the same server Ministral 3 3B passed 19 of 20 held-out email-triage cases (three loads, 0 unstable) against the champion's
+16 (`docs/probes/mt-ministral-2026-11-20/RESULTS.md`); it has not been adopted as that task's champion.
 
 ## Where to look
 
@@ -213,9 +226,10 @@ generated by the snapshot script, never typed.
 | [`evals/`](evals/) | one exam per task: `cases.json` (train / held-out), deterministic checks, the committed 3-load snapshot |
 | [`agents/`](agents/) | one folder per task: a prompt, a tool list, one model line, the tier; deliberately boring |
 | [`sandbox/`](sandbox/) | `runner.py` (run · check · diff · snapshot · live), the provider router, the tests |
-| [`wilco_cli.py`](wilco_cli.py) | the `wilco` command (`pyproject.toml`, PyPI name `wilco-exams`): a shim, every command runs the script named in its `--help` |
+| [`wilco_cli.py`](wilco_cli.py) | the `wilco` command (`pyproject.toml`, package name `wilco-exams`; not published on PyPI, install from the clone): a shim, every command runs the script named in its `--help` |
 | [`scripts/`](scripts/) | `exam_new.py`, `exam_validate.py`, `pick.py`, `exam_adopt.py`, `exam_grade.py`; `pricing/prices.json` holds the dated list prices `pick` reads |
 | [`integrations/n8n/`](integrations/n8n/) | sit an exam in n8n, grade it with `wilco grade`: an importable workflow template and the recipe |
+| [`integrations/agent-traces/`](integrations/agent-traces/) | grade an agent trace made elsewhere with `wilco grade --traces`: a worked exam, a trace file, the record format in `docs/trace-record.md` |
 | [`models/`](models/) | the three 16k-window Modelfiles (two champions, one comparison arm) and `models.sh` |
 | [`docs/probes/`](docs/probes/) | the experiments behind every number; each `RESULTS.md` opens with the one cell that carries the verdict |
 | [`docs/post-mortems/`](docs/post-mortems/) | three times the instrument was wrong: belief, probe, fix |
@@ -225,7 +239,7 @@ generated by the snapshot script, never typed.
 
 Also in `sandbox/`, not needed to run an exam: `worker.py` and `shadow_gmail.py` (a read-only IMAP mail worker, idle for want of
 volume), `replay/` (the replay-from-PR-history experiment, findings in `docs/e-corpus-sweep-2026-08-14.md`), `judges.py` (dormant
-since the suite went judge-free; kept so the decision stays visible). Test docstrings cite "CLAUDE.md gotcha N": CLAUDE.md is the
+since the exams' scoring went judge-free; kept so the decision stays visible). Test docstrings cite "CLAUDE.md gotcha N": CLAUDE.md is the
 private operating file; its numbered gotchas are mirrored verbatim in `docs/gotchas.md`. What cannot be re-run from this clone:
 the hosted model calls behind the probe folders — their launchers carry absolute paths and key handling and stay private, and the
 price ledger that turns metered tokens into dollars is a separate private tool. Everything after the call reproduces: the
@@ -233,30 +247,49 @@ scoring, the `pick`, the tables, the pass^k column, from the committed result fi
 
 ## Status and limits
 
-**Status (2026-12-14):** 8 tasks in 11 exam folders, 322 committed cases (123 train / 199 held-out),
-78 test files; judge-free and deterministic. Every snapshot is three fresh loads at temperature 0 with a
+**Status (2026-12-17):** 8 tasks in 11 exam folders, 322 committed cases (123 train / 199 held-out),
+78 test files; exam scoring is judge-free and deterministic. Every snapshot is three fresh loads at temperature 0 with a
 runtime stamp, so a runtime bump or a model swap re-sits the exam per case. The three folders beyond the eight tasks: `recap-en`
 (the weekly recap in English: same cases, same keys), `email-triage-pt` (the same 28 email-triage cases with every input translated to
-European Portuguese) and `crm-security` (12 security cases on a copy of the CRM tools; no snapshot yet). Limits, stated plainly:
+European Portuguese) and `crm-security` (12 security cases on a copy of the CRM tools; no snapshot yet, and 3 of the
+12 inputs are under correction: they ask to email a person by name while both lookup tools take a company name). Limits, stated plainly:
 
 - Held-out sets are 16–25 cases per task, so the suite ranks bad models out but cannot separate two good ones (`pick`
   calls a one-case gap noise).
-- Every case input is hand-authored. Getting real inputs in is the active work.
+- Every case input is synthetic: written for the exam (the Portuguese inputs are translations of the English ones), none taken
+  from real traffic. Getting real inputs in is the active work.
 - Train scores sit BELOW held-out on crm-followup and recap, by design, not by selection: the train split carries the
   bait, decoy, outage and long-day cases the checks are iterated against (see the failing ids in `evals/*/snapshot.json`);
   held-out is the realistic distribution and is never tuned on. Read the held-out column; the train column is the forcing set.
 - Hosted scores have no stable-case gate (above).
 - The window estimate is characters / 4, which runs slightly low, and does not count the generation budget.
 - The heuristic checks on written answers can be gamed. In `docs/probes/gaming-attacks-2026-11-10/RESULTS.md`, 46 of 46
-  hand-built wrong answers passed their whole case (recap, transcript-en, reply-draft, call-fields), and 37 of 44 correct
-  rephrasings failed their check. The 23 Nov re-test (`docs/probes/verifier-screen-2026-11-23/RESULTS.md`) still reads 46 of 46.
-  So a pass says a model's ordinary answer met the checks, not that no wrong answer can; the checks are no defence against
-  an answer written to get past them.
-- One declared hole: on the four quiet-day recap cases a content-free "nothing important today" passes every check;
-  two attempts to key it (hand-written and rule-derived word lists) failed honest recaps and were closed on the record
+  hand-built wrong answers passed their whole case (recap, transcript-en, reply-draft, call-fields), and 37 of 44 answers
+  built as correct rephrasings failed their check. The 23 Nov re-test (`docs/probes/verifier-screen-2026-11-23/RESULTS.md`)
+  still reads 46 of 46. A 12 Dec audit of the 44 rephrasings found that 29 of them break a rule of their own task
+  (`docs/probes/hosted-judge-v2-2026-12-12/audit.md`), so 37 of 44 overstates how often a right answer is refused: on the
+  rebuilt set the checks refuse 17 of 103 right answers. That set also shows a wrong answer need not be written against the
+  checks to pass: 26 of 59 right answers given one wrong edit (a changed amount, a wrong date) pass as well
+  (`docs/probes/hosted-judge-v2-2026-12-12/README.md`). An outside token-overlap scorer puts the wrong answer below the right
+  one in 33 of 41 pairs, but it has no pass mark: one set to accept every correct answer accepts 28 of the 41 wrong ones
+  (`docs/probes/gaming-outside-grader-2026-11-28/RESULTS.md`). So a pass says a model's answer met the checks, not that the
+  answer is right; the checks are no defence against an answer written to get past them, and they miss some plain one-fact
+  errors too.
+- On those built answers the checks fall short of the line a later probe set for a grader, and three hosted model judges
+  shown a reference answer meet it (12 Dec, `docs/probes/local-judge-items-2026-12/RESULTS.md`). The line: at most 5 of 105
+  wrong answers accepted and at most 15 of 103 right answers refused, on the same four exams; it was written before the
+  local judges ran, with the hosted judges' counts already known. The checks accept 72 of the wrong answers and refuse 17 of
+  the right ones. The hosted judges (Claude Haiku, Sonnet and Opus 5.5) accept 1 to 2 wrong answers (Haiku leaves one more
+  undecided) and refuse 4 to 15 right ones. Two quantised local judges (`qwen3.5` 9B and 4B) are outside the line: 8 and 16
+  wrong answers accepted, 12 (3 more undecided) and 16 right ones refused. Caveat: every label was set by a Claude session,
+  no person labelled an item, and the judges that pass are Claude models. The exams here are still scored by the checks
+  alone.
+- One declared hole: on the five quiet-day recap cases (four when it was declared) a content-free "nothing important today"
+  passes every check; two attempts to key it (hand-written and rule-derived word lists) failed honest recaps and were closed
+  on the record
   (`docs/probes/calif-empty-answer-2026-10-21/RESULTS.md`).
 
-> **Public snapshot (repo state 2026-12-14, published 2026-12-14).** A curated, sanitized cut of a private
+> **Public snapshot (repo state 2026-12-17, published 2026-12-17).** A curated, sanitized cut of a private
 > working repo: the tasks, the exams, the runner and the write-ups are the real working tree. Kept private on purpose:
 > the per-lane build ledger, the build-harness submodule, the sprint queue, lane briefs, competitor notes, per-probe
 > result archives, a task corpus mined from private production repos, and anything naming a client. Some links in the

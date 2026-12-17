@@ -10,7 +10,7 @@ _Results below this line are written after the run._
 
 ---
 
-_Run 2026-10-22 by the laptop-scheduler job `as-calif-empty-answer` (operator go 22 Oct 00:21). $0: no Ollama call, no hosted call, no `run`/`check`/`--snapshot`._
+_Run 2026-10-22 by a queued job (the owner's go, 22 Oct 00:21). $0: no Ollama call, no hosted call, no `run`/`check`/`--snapshot`._
 
 > **EVIDENCE CELL:** a hand-built answer that satisfies each exam's output contract and says nothing, scored through the real checks (`runner.run_properties`, `score_labels`/`score_fields`, `score_trajectory`) on all 230 committed cases. Cases that pass every check: **recap 4/17 · transcript-en 5/32 · reply-draft 19/19 · task-intake 9/50 · crm-followup 4/44 · email-triage 0/21 · expense-categorization 0/15 · call-fields 0/32**, so **41 of 230** in total. 9 of the 41 (task-intake `none`) are correct abstentions, which leaves **32 genuinely exposed** (13 train, 19 held-out).
 

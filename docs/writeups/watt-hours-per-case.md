@@ -98,6 +98,10 @@ from the rows, not recomputed: e2b J per 1k output tokens 402–535
 from the rows, not recomputed: e4b J per 1k output tokens 625–749
 ```
 
+Since 17 December 2026 the script prints one more `excluded:` line, for `email-triage-pt`: its snapshot was taken on
+29 November, after this re-snapshot, and no energy was measured for it. Before that date the script stopped on that exam.
+The other lines are unchanged.
+
 ## Sources
 
 - `docs/probes/energy-resnapshot-2026-11-01/RESULTS.md`: the probe, its evidence cell and per-exam rows

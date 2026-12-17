@@ -19,7 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "docs/probes/energy-resnapshot-2026-11-01/RESULTS.md"
 LOADS = 3
-EXCLUDED = {"transcript-asr": "snapshot taken after 18:50 on 1 Nov, when coding agents shared the laptop"}
+EXCLUDED = {"transcript-asr": "snapshot taken after 18:50 on 1 Nov, when coding agents shared the laptop",
+            "email-triage-pt": "snapshot taken on 29 Nov, after the 1 Nov energy re-snapshot; no energy was measured for it"}
 ROW = re.compile(r"^\|\s*([a-z-]+)\s*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*([\d.]+)\s*\(([\d.]+)[–-]([\d.]+)\)\s*\|"
                  r"\s*(\d+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*$")
 
