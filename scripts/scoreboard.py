@@ -23,9 +23,9 @@ MODE_FALLBACK = {"email-triage": "labels"}
 # Hand-written context per agent; everything numeric comes from the files.
 NOTES = {
     "reply-draft": "saturated, useless for ranking",
-    "crm-followup": "production-size payloads; 4 multi-turn cases; champion swapped 4B to 2B (PR #60)",
+    "crm-followup": "production-size payloads; 10 multi-turn cases; champion swapped 4B to 2B (PR #60)",
     "recap": "the hardest exam, on purpose",
-    "transcript-en": "English call transcripts incl. a 10-case long-call band (12k-33k chars); local 4B ties Kimi-K3 2/6 on it",
+    "transcript-en": "English call transcripts incl. a 10-case long-call band (12k-33k chars); on its 6 held-out cases local 4B 2, Kimi-K3 2 (6 Sep) and 3 (27 Sep)",
     "task-intake": "seventh agent: routes a typed request to the right specialist, or refuses",
 }
 

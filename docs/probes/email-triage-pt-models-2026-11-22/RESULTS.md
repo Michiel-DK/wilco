@@ -98,7 +98,7 @@ granite4.2:8b 795.8 · 790.8 · 792.4. That is 76.6 min of GPU in total (05:04:0
 ## Re-derive (no model call)
 
 ```sh
-~/.pyenv/versions/mast/bin/python3 docs/probes/email-triage-pt-models-2026-11-22/compare_models.py --check docs/probes/email-triage-pt-models-2026-11-22/RESULTS.md
+python3 docs/probes/email-triage-pt-models-2026-11-22/compare_models.py --check docs/probes/email-triage-pt-models-2026-11-22/RESULTS.md
 ```
 
 It exits 1 on any disagreement between a per-load file, its aggregate, the printed rows or this file. Seen red: with one copy of

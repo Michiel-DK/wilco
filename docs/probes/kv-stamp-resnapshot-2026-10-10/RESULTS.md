@@ -22,7 +22,7 @@ that these 230 cases, on these champions, at the default cache type, gave the sa
 ## Run
 
 - Command: `python3 -u sandbox/runner.py run-all --snapshot`, started by the laptop scheduler at
-  2026-10-10T19:00:37 (log `laptop-scheduler/log/as-4-kv-cache-stamp-resnapshot.log`, 742 lines). All 8 exams
+  2026-10-10T19:00:37 (a private log, 742 lines). All 8 exams
   printed their `(aggregate of 3 loads)` line.
 - Ollama server: one process for the whole run. `~/.ollama/logs/server.log` has a single `server config` line
   (12:35:27, before the run), with `OLLAMA_KV_CACHE_TYPE:` empty (default) and `OLLAMA_FLASH_ATTENTION:false`. That

@@ -95,7 +95,7 @@ Separately, 11 worker notes that never became items.
   accept/refuse split; the master-key block removed (no master keys in v2); a `v1_compare` diagnostic added (per judge,
   the first run's majority verdict on the old answer beside this run's verdict on the kept or repaired one). Item verdict
   rule, Wilson interval and hybrids unchanged.
-- `run_judges.py`, `judge_template.txt`: unchanged. The cap is passed on the command line (`--cap 15`); the runner sums
+- `run_judges.py`, `judge_template.txt`: unchanged. The cap is passed on the command line (`--cap`); the runner sums
   only this folder's `rows.jsonl`.
 
 ## Commands
@@ -104,7 +104,7 @@ Separately, 11 worker notes that never became items.
 cd <worktree root>
 python3 docs/probes/hosted-judge-v2-2026-12-12/build_items_v2.py      # rebuild items.jsonl / audit.md / left_out.json
 python3 docs/probes/hosted-judge-v2-2026-12-12/estimate.py            # estimate
-python3 docs/probes/hosted-judge-v2-2026-12-12/run_judges.py --dry-run --cap 15
-python3 <key wrapper> python3 -u docs/probes/hosted-judge-v2-2026-12-12/run_judges.py --cap 15   # the paid run
+python3 docs/probes/hosted-judge-v2-2026-12-12/run_judges.py --dry-run --cap <n>
+python3 <key wrapper> python3 -u docs/probes/hosted-judge-v2-2026-12-12/run_judges.py --cap <n>   # the paid run
 python3 docs/probes/hosted-judge-v2-2026-12-12/score.py --json docs/probes/hosted-judge-v2-2026-12-12/scores.json
 ```
