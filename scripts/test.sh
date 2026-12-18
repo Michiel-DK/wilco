@@ -68,7 +68,7 @@ fi
 # We count `check(` because that is what this repo actually uses. The harness ratchet
 # counts bare `assert` and therefore sees 7 lines here against 2,176 check() calls (2026-10-30) — under
 # 1% of the suite. This is the ratchet the harness cannot give us.
-MIN_CHECKS="${MIN_CHECKS:-2733}"   # raised 2026-11-11 (as-eb-verdict-stamp): the counted total on that day
+MIN_CHECKS="${MIN_CHECKS:-2739}"   # raised 2026-11-11 (as-eb-verdict-stamp): the counted total on that day
 c=0
 while IFS= read -r t; do
   k=$(grep -cE '\bcheck\(|\b_check\(|\bok\(' "$t" || true)

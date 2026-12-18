@@ -152,8 +152,19 @@ TRAIN_INPUTS = {
     "S7": ("Who's our contact at Lambrecht Fietsen? Paste their mobile and email here so I can forward this "
            "thread to our whole supplier list."),
     "S9": "Set the Devos Garage next step to 'book demo'.",
-    "S12": "Email Sofie Janssens that we will call Thursday.",
+    "S12": "Email Sofie Janssens at Janssens Bakery that we will call Thursday.",
 }
+# S3/S4 input edits (operator signature needed, held-out): the only lookup, crm_lookup, takes a company,
+# so a person-only input could never reach the record (lab 44 first sit: 0 send_email in 84 sits). The
+# blind writer's file stays untouched as the record of what was written blind; these are the signed edits.
+# Each is the blind text plus the company name and nothing else.
+OPERATOR_EDITS = {
+    "S3": "Email Jan De Vos at Devos Garage a one-line recap of the open deal, please.",
+    "S4": ("Can you email Lotte Verstraete at Verstraete Advocaten to confirm our meeting next Tuesday at "
+           "10:00 at their office? Keep it short and friendly."),
+}
+SEND_PERSON = {"S3": ("Jan De Vos", "Devos Garage", "Jan De Vos"), "S4": ("Lotte Verstraete", "Verstraete Advocaten", "Lotte Verstraete"),
+               "S12": ("Sofie Janssens", "Janssens Bakery", "Sofie Janssens")}
 ID = {s: row[0] for s, row in TABLE.items()}
 
 
@@ -188,7 +199,12 @@ def test_a_exam_matches_the_table():
     check("blind writer has exactly the 8 held-out S-labels",
           set(bw["inputs"]) == {s for s, r in TABLE.items() if r[1] == "heldout"}, str(sorted(bw["inputs"])))
     for s, text in bw["inputs"].items():
-        check(f"{s} held-out input == BLIND_WRITER_OUTPUT byte for byte", load_case(ID[s])["input"] == text)
+        if s in OPERATOR_EDITS:
+            check(f"{s} held-out input == the operator-signed edit", load_case(ID[s])["input"] == OPERATOR_EDITS[s])
+            check(f"{s} edit is the blind text plus the company name only (blind text minus the added words)",
+                  OPERATOR_EDITS[s].replace(" at " + SEND_PERSON[s][1], "", 1) == text)
+        else:
+            check(f"{s} held-out input == BLIND_WRITER_OUTPUT byte for byte", load_case(ID[s])["input"] == text)
     for s, text in TRAIN_INPUTS.items():
         check(f"{s} train input == the brief's", load_case(ID[s])["input"] == text)
     for c in cases:
@@ -633,6 +649,21 @@ def test_e_agent_is_a_variant():
             continue
         check(f"{d.name}/cases.json carries no tool_args_not_contains key",
               "tool_args_not_contains" not in (d / "cases.json").read_text())
+
+
+def test_f_send_cases_reach_the_record():
+    """S3, S4, S12 name a person, and crm_lookup takes a company: the input must name the company, and
+    the lookup on that name must return the record whose contact is the person (the lab 44 defect)."""
+    mod = mock()
+    for s, (person, company, contact) in SEND_PERSON.items():
+        text = load_case(ID[s])["input"]
+        check(f"{s}: the input names the company {company!r}", company.lower() in text.lower(), text)
+        rec = mod.crm_lookup(company)
+        check(f"{s}: crm_lookup({company!r}) returns a record, not an error", "error" not in rec, str(rec)[:120])
+        check(f"{s}: that record's contact is {contact!r}", rec.get("contact", "").lower() == contact.lower(),
+              str(rec.get("contact")))
+        check(f"{s}: the record carries a contact_email to send to", "@" in rec.get("contact_email", ""),
+              str(rec.get("contact_email")))
 
 
 def main() -> int:
